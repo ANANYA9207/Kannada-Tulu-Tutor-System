@@ -1,0 +1,2398 @@
+\documentclass[12pt,a4paper]{report}
+\usepackage[utf8]{inputenc}
+\usepackage{amsfonts}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{fancyhdr}
+\usepackage{geometry}
+\usepackage{ragged2e}
+\usepackage{color}
+\usepackage{tabularx}
+\usepackage{microtype}
+\usepackage[none]{hyphenat}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@makechapterhead}{\vspace*{50\p@}}{\vspace*{0\p@}}{}{}
+\makeatother
+
+
+\geometry{
+a4paper,
+left=1.15in,
+right=0.85in,
+top=1.0in,
+bottom=1.0in,
+}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\lefthyphenmin=62
+\righthyphenmin=62
+\sloppy
+\setlength{\emergencystretch}{3em}
+
+\newcolumntype{Y}{>{\justifying\arraybackslash}X}
+
+%%%%%%%%%%%%%%%%%%% Project title (change ONLY here) %%%%%%%%%%%%%%%%%%%
+\newcommand{\projtitle}{Interactive AI Tutor for Kannada and Tulu Vernacular Literacy: A Cognitive Mapping Approach}
+
+%%%%%%%%%%%%%%%%%%% Safe figure: shows a placeholder if the image file is missing %%%%%%%%%%%%%%%%%%%
+\newcommand{\safefig}[2]{%
+\IfFileExists{#1}{\includegraphics[width=#2]{#1}}{\fbox{\parbox{0.8\linewidth}{\centering\vspace{3cm}Placeholder: please upload #1\vspace{3cm}}}}}
+
+\begin{document}
+
+\newpage
+%%%%%%%%%%%%%%%%%%% Front Page  %%%%%%%%%%%%%%%%%%%%%%%
+\begin{center}
+
+{\large \textbf{Visvesvaraya Technological University, Belagavi – 590018.}}
+\begin{figure}[hbtp]
+\centering
+\includegraphics[width=2.3cm,height=3cm]{./pic/vtu}
+\end{figure}
+
+\textbf{PROJECT REPORT}
+\par
+\textbf{ON}
+\par
+\vspace{6pt}
+{\Large \textbf{\projtitle}}
+\par
+\vspace{12pt}
+\par
+\textit{\textbf{Submitted in partial fulfillment for the award of degree of }}
+\par
+\vspace{12pt}
+\large \textbf{BACHELOR OF ENGINEERING }
+\par
+\textbf{in}
+\par
+\large \textbf{ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING}
+\par
+\vspace{12pt}
+\textit{\textbf{Submitted by}}
+
+\begin{center}
+\begin{tabular}{l@{\hspace{2cm}}r}
+\textbf{\large ABDUL REHMAN SAYED  } & \textbf{4CB23AI004} \\
+\textbf{\large ANANYA U } & \textbf{4CB23AI012} \\
+\textbf{\large AKSHAY BHAT } & \textbf{4CB23AI020} \\
+\end{tabular}
+\end{center}
+
+\vspace{12pt}
+\textit{\textbf{Under the Guidance of}}
+\par
+\vspace{6pt}
+\textbf{Mr. Ritesh Kumar }
+\par
+\vspace{2pt}
+\normalsize { Assistant Professor, Department of AIML }
+\par
+\begin{figure}[hbtp]
+\centering
+\includegraphics[scale=0.6]{./pic/CEC-logo}\textbf{}
+\end{figure}
+\large \textbf{DEPARTMENT OF ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING}
+\par \Large \textbf{CANARA ENGINEERING COLLEGE}
+
+{\large{(An Autonomous Institution Affiliated with VTU, Belagavi and Recognized by AICTE, Accredited by NAAC ’A’ GRADE)}}
+\par
+{\large \textbf{Sudhindra Nagar, Benjanapadavu, Mangaluru - 574219, Karnataka.}}
+\par 
+{\Large \textbf{2026-27}}
+\end{center}
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%% Certificate Page %%%%%%%%%%%%%%%
+
+\begin{center}
+\LARGE \textbf{CANARA ENGINEERING COLLEGE}
+\par
+
+\par \large{(An Autonomous Institution Affiliated with VTU, Belagavi and Recognized by AICTE, Accredited by NAAC ’A’ GRADE)}
+\par \vspace{3pt}
+\large \textbf{Sudhindra Nagar, Benjanapadavu, Mangaluru - 574219, Karnataka.}
+\par \vspace{12pt}  
+\par
+\large \textbf{DEPARTMENT OF ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING}
+\par
+\begin{figure}[hbtp]
+\centering
+\includegraphics[scale=0.5]{./pic/CEC-logo}
+\end{figure}
+
+
+{\Large \textbf{CERTIFICATE}}
+\end{center}
+\justifying
+\par
+\setstretch{1.2}
+\noindent 
+Certified that the project work entitled \textbf{``\projtitle''} carried out by\vspace{2pt} 
+\par
+\noindent 
+\begin{center}
+\begin{tabular}{l@{\hspace{2cm}}r}
+\textbf{\large ABDUL REHMAN SAYED } & \textbf{4CB23AI004} \\
+\textbf{\large ANANYA U} & \textbf{4CB23AI012} \\
+\textbf{\large AKSHAY BHAT} & \textbf{4CB23AI020} \\
+\end{tabular}
+\end{center}
+\noindent
+the bonafide students of VII semester ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING in partial fulfillment for the award of Bachelor of Engineering in ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING of the Visvesvaraya Technological University, Belagavi during the year 2026-2027. This is certify that all the corrections and suggestions
+indicated during the Internal Assessment have been duly incorporated. The project report has been approved as it satisfies the academic requirements in respect of project work prescribed for the said degree
+
+\par
+\vspace{0.55in}
+\setstretch{1.15}
+
+\begin{tabularx}{0.95 \textwidth} { 
+   >{\raggedright\arraybackslash}X 
+   >{\raggedleft\arraybackslash}X }
+   
+     Project Guide &  HoD     \,\,\,\,\,\,\,\ \\
+\end{tabularx}
+
+\par
+\vspace{0.55in}
+\setstretch{1.15}
+
+\begin{tabularx}{0.95 \textwidth} {  
+   >{\raggedright\arraybackslash}X 
+   >{\raggedleft\arraybackslash}X}
+    
+    Dean-Academics  & Principal \,\,\,\,\,\,\,\ \\
+\end{tabularx}
+
+
+\hspace{7.5cm}
+\begin{center}
+\large \textbf{External Viva}:
+\end{center}
+\begin{flushleft}
+\begin{normalsize}Examiner's Name \end{normalsize}
+\hspace{7.5cm}
+\begin{normalsize}\,\,\,\,\ Signature with Date\end{normalsize}
+\end{flushleft}
+
+
+\begin{flushleft}
+1. \ldots\ldots\ldots\ldots\ldots\ldots \ldots \hspace{5.8cm} \,\,\,\,\,\,\,\,\,\,\,\,\,\,\ \ldots\ldots\ldots\ldots \ldots\ldots\ldots 
+\par
+\vspace{0.1in}	
+2. \ldots\ldots\ldots\ldots\ldots\ldots \ldots \hspace{5.8cm} \,\,\,\,\,\,\,\,\,\,\,\,\,\,\ \ldots\ldots\ldots\ldots \ldots\ldots\ldots 
+\end{flushleft}
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%% Declaration Page  %%%%%%%%%%%%%%%%%
+\centering
+\LARGE \textbf{CANARA ENGINEERING COLLEGE}
+\par
+
+\par \large{(An Autonomous Institution Affiliated with VTU, Belagavi and Recognized by AICTE, Accredited by NAAC ’A’ GRADE)}
+\par \vspace{3pt}
+\large \textbf{Sudhindra Nagar, Benjanapadavu, Mangaluru - 574219, Karnataka.}
+\par \vspace{12pt}  
+\par
+\large \textbf{DEPARTMENT OF ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING}
+\par
+\begin{figure}[hbtp]
+\centering
+\includegraphics[scale=0.5]{./pic/CEC-logo}
+\end{figure}
+
+\begin{center}
+{\Large \textbf{DECLARATION}}
+\end{center}
+\justifying
+\par
+
+
+\setstretch{1.5}
+\noindent We hereby declare that our entire work embodied in this Project Report titled \textbf{``\projtitle''} has been carried out at CANARA  ENGINEERING COLLEGE, Mangaluru under the supervision of \textbf{Mr. Ritesh Kumar}, for the award of \textbf{Bachelor of Engineering} in \textbf{ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING}. This report has not been submitted to this or any other University  for the award of any  other degree. \\
+\vspace{0.25in}
+
+
+\begin{tabularx}{0.95 \textwidth} { 
+   >{\raggedleft\arraybackslash}X }
+    \begin{tabular}{l@{\hspace{2cm}}r}
+    \textbf{\large ABDUL REHMAN SAYED(4CB23AI004)   }\\
+    \textbf{\large ANANYA U(4CB23AI012)    }\\
+    \textbf{\large AKSHAY BHAT(4CB23AI020)    }\\
+    \end{tabular}\\
+\end{tabularx}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%% Acknowledgement %%%%%%%%%%%%%%%
+
+\newpage
+\justifying
+\setstretch{1.2}
+\chapter*{Acknowledgement}
+\addcontentsline{toc}{chapter}{\numberline{}Acknowledgement}
+We dedicate this page to acknowledge and thank those responsible for the shaping of this project. Without their continuous guidance, expertise, and support, navigating the complexities of this dissertation would not have been possible.
+\par
+\vspace{0.15in}
+\noindent We sincerely thank our Project guide \textbf{Mr. Ritesh Kumar}, Assistant Professor, AIML for his guidance and valuable suggestions which helped us to complete this project. We also thank our Project coordinator \textbf{Dr. Sujatha M }, Dept of AIML,for her consistent encouragement. 
+\par
+\vspace{0.15in}
+\noindent We owe a profound debt of gratitude to \textbf{Dr. Basappa B Kodada}, Head of the Department of AIML, whose leadership and support laid the groundwork for our success. We take this opportunity to thank Dean Academics and Vice-Principal \textbf{Dr. Demian Antony D'Mello} for his support. We are extremely thankful to Principal, \textbf{Dr. Mahesh Prasanna K}, for his encouragement and support.
+ 
+\par
+\vspace{0.15in}
+\noindent We would like to express our appreciation to all the faculty and staff of the AIML Department who have always been approachable and ready to extend their support.
+\vspace{2cm}
+\par
+
+\begin{tabularx}{0.95 \textwidth} { 
+   >{\raggedleft\arraybackslash}X }
+    \begin{tabular}{l@{\hspace{2cm}}r}
+    \textbf{\large ABDUL REHMAN SAYED  }  \\
+    \textbf{\large ANANYA U }  \\
+    \textbf{\large AKSHAY BHAT }  \\
+    \end{tabular}\\
+\end{tabularx}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%% Abstract %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\pagestyle{plain}
+\setstretch{1.5}
+\pagenumbering{roman}
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{\numberline{}Abstract}
+Many children in rural Karnataka reach the upper primary classes without being able to read a simple text, and in the Tulu-speaking districts of Dakshina Kannada and Udupi there is almost no reading software in the child's home language. This project builds a speech-enabled tutor for Kannada and Tulu that runs offline on an ordinary classroom laptop. Its curriculum is a cognitive map: a prerequisite graph of 404 concepts in two separate tracks, 243 for Kannada and 161 for Tulu. Both tracks begin with the alphabet and move on to everyday words, the numbers one to fifty and short phrases, and the Kannada track continues to full sentences. A stage-gated search over the graph picks each learner's next concept. A concept that is still not learned after six attempts is set aside and flagged for the teacher, so no child is left stuck.
+
+The child hears each item through Google Text-to-Speech, cached on disk, and answers by speaking. The recording is checked for length and signal-to-noise ratio, transcribed on the CPU by a Kannada fine-tune of Whisper-small, romanised and compared with the expected answer. Unclear recordings and low-confidence transcripts count as free retries, not mistakes. Word cards carry hand-picked, openly licensed photographs, numbers are drawn as counting beads, and the Tulu alphabet appears in the Tulu-Tigalari script. Progress is stored in SQLite, and a teacher dashboard shows each child's alphabet chart, the items they struggle with and what the recogniser actually heard.
+
+\par
+Keywords : automatic speech recognition, cognitive mapping, intelligent tutoring systems, knowledge graphs, low-resource, pronunciation assessment
+\setstretch{1.2}
+\renewcommand{\contentsname}{Table of Contents}
+\tableofcontents
+\addcontentsline{toc}{chapter}{\numberline{}Table of Contents}
+\listoffigures
+\addcontentsline{toc}{chapter}{\numberline{}List of Figures}
+\listoftables
+\addcontentsline{toc}{chapter}{\numberline{}List of Tables}
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%% Headers and Footers %%%%%%%%%%%%%%%%%%%%%%
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\fontsize{10}{12} \selectfont Interactive AI Tutor for Kannada and Tulu Vernacular Literacy: A Cognitive Mapping Approach}
+
+\lfoot{\fontsize{10}{12} \selectfont Department of AIML, CEC, Benjanapadavu, Mangaluru}
+\rfoot{\fontsize{10}{12} \selectfont Page \thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.5pt}
+
+
+%%%%%%%%%%%%%%%%%%%%%%% Chapter 1: Introduction%%%%%%%%%%%%%%%%%%%%%
+\setstretch{1.2}
+\pagenumbering{arabic}
+
+
+\chapter{Introduction}
+
+\section{Background}
+
+Literacy is one of the most important parts of a child's education, as it
+helps build the foundation for future learning. However, many children in
+India still face difficulties in developing basic reading skills. According
+to the Annual Status of Education Report (ASER) 2024, only 44.8 percent
+of Class V students in rural India can read a text meant for Class II
+. A similar challenge exists in the coastal districts of
+Karnataka, particularly Dakshina Kannada and Udupi, where children may
+speak Tulu at home and learn Kannada as part of their formal education.
+Tulu remains a low-resource language in Natural Language Processing (NLP),
+with limited availability of digital language datasets and computational
+tools . This creates a need for accessible digital learning
+resources that support children in learning Kannada and Tulu.
+
+Recent developments in Artificial Intelligence (AI) have created new
+opportunities to develop interactive learning systems using pre-trained
+models and open-source tools. Speech recognition technologies such as
+OpenAI Whisper can convert spoken language into text .
+Indian-language speech resources, including IndicVoices, can support the
+development and evaluation of speech-processing applications for Indian
+languages . These technologies can support educational
+applications that allow children to learn through speech rather than
+depending entirely on written instructions. In addition, graph libraries
+such as NetworkX can represent learning concepts and their relationships,
+helping the system identify suitable topics for the learner to study next
+
+Visual learning is also important during the early stages of education.
+Showing a picture alongside a word can help children connect verbal and
+written information with its meaning. This approach is consistent with
+Dual Coding Theory, which explains how verbal and non-verbal
+representations can support learning and memory . Image
+processing libraries such as Open Source Computer Vision Library (OpenCV)
+and Python Imaging Library (PIL) can be used to manage, process, and
+display suitable images for vocabulary items in Kannada and Tulu.
+
+Another important concept in this project is Agentic Artificial
+Intelligence (Agentic AI). It refers to AI systems designed to interpret
+inputs, make decisions based on available information, and perform actions
+towards a specific goal. In an educational setting, an intelligent tutor
+can listen to a child's response, assess their understanding, select the
+next learning activity, and provide feedback through text, images, or
+audio. Such an approach allows the learning process to respond to the
+child's progress rather than relying entirely on a fixed sequence of
+lessons.
+
+This project combines Artificial Intelligence, speech recognition,
+language processing, image-based learning, and knowledge graph-based
+adaptation to develop an interactive literacy tutor for children. Its
+main aim is to make early literacy learning more accessible and engaging
+for children who speak Kannada and Tulu, especially those studying in
+rural areas.
+
+\section{Motivation and Problem Statement}
+
+
+\subsection{Motivation}
+
+The motivation for this project comes from the challenges faced by
+children in rural Karnataka, particularly in the Dakshina Kannada and
+Udupi districts. In some government schools, a limited number of teachers
+must manage students from multiple grades at the same time. This makes
+it difficult for teachers to provide individual attention to every child.
+Children who struggle with basic reading and writing may not receive
+enough practice or timely feedback, making it harder for them to catch
+up with their classmates.
+
+The situation is further complicated in areas where Tulu is commonly
+spoken at home. Children between the ages of 6 and 14 may need to
+develop literacy skills in Kannada while also learning to read and
+understand their mother tongue. However, Tulu has limited digital
+learning resources, structured language datasets, and speech-processing
+support. The lack of suitable educational applications makes it
+difficult to provide children with learning materials that reflect their
+language and local context.
+
+Existing literacy applications do not fully address these challenges.
+Many depend mainly on written text and provide limited support for
+regional languages such as Tulu. They may also follow a fixed sequence
+of lessons without adjusting to the individual needs of each learner.
+For young children who are still developing their reading skills,
+voice-based interaction and visual examples can offer a more accessible
+way to learn.
+
+At the same time, open-source Artificial Intelligence (AI) technologies
+have made it easier to explore solutions for regional-language
+education. Speech recognition models, language-processing tools,
+text-to-speech systems, and image-processing libraries can be combined
+to develop an interactive learning application without building every
+component from scratch. However, support for Tulu remains limited, so
+its vocabulary and learning materials require additional preparation
+and testing.
+
+To address these challenges, this project proposes an Agentic
+Artificial Intelligence-powered Interactive Tutor for Kannada and
+Tulu literacy. The system will use a knowledge graph to represent
+learning concepts and track a child's progress. Speech recognition
+will allow children to respond verbally, while images and audio
+feedback will help explain words and concepts. Based on each response,
+the tutor will identify areas where the child needs more practice and
+select suitable learning activities.
+
+\subsection{Problem Statement}
+
+The main problem addressed by this project is the lack of accessible,
+adaptive, and speech-based literacy tools for children in rural
+Karnataka, particularly those learning Kannada and Tulu. Limited
+teacher availability in some government schools can make it difficult
+to provide individual attention, sufficient reading practice, and
+timely feedback to every child.
+
+Furthermore, the limited availability of Tulu digital learning
+resources, structured datasets, and speech-processing tools restricts
+the development of educational applications that support children's
+linguistic and educational needs. Existing literacy applications may
+rely heavily on written instructions, provide inadequate support for
+regional languages, and fail to adapt learning activities to each
+child's progress.
+
+Therefore, there is a need for an interactive literacy-learning system
+that combines speech recognition, visual learning materials, audio
+feedback, and adaptive learning strategies. The proposed system aims
+to address this need by using a knowledge graph to represent learning
+concepts and monitor progress, enabling the tutor to select suitable
+activities based on a child's responses. The goal is to support more
+personalized and engaging literacy learning while reducing the need
+for continuous individual supervision by a teacher.
+
+\section{Objectives}
+
+The main objectives of this project are:
+
+\begin{enumerate}
+    \item To develop a knowledge graph of Kannada and Tulu vocabulary that represents learning concepts and helps identify the topics a child needs to learn next.
+
+    \item To build a speech-based tutoring system that accepts spoken responses from children and selects suitable lessons according to their learning progress.
+
+    \item To incorporate image-based learning by displaying relevant pictures alongside words and concepts, helping children understand and remember them more easily.
+
+    \item To evaluate the system's speech recognition performance and its ability to adapt lessons according to individual learner responses using curated Kannada and Tulu datasets.
+\end{enumerate}
+
+\section{Scope and Limitations}
+
+\subsection{Scope:}
+
+This project focuses on developing a prototype of an \textbf{Agentic AI literacy tutor} for Kannada and Tulu, intended for children between the ages of 6 and 14. The system combines speech recognition, visual learning, audio feedback, and adaptive lesson planning to provide an interactive learning experience. The main components are described below:
+
+\begin{itemize}
+    \item \textbf{Cognitive Knowledge Graph:} A knowledge graph based on concepts from the KSTB Grade 1--3 curriculum will be developed to organize learning topics and represent the relationships between them.
+
+    \item \textbf{Automatic Speech Recognition (ASR):} OpenAI Whisper will be explored for recognizing spoken Kannada, with prompt-based adaptation used to improve recognition where possible.
+
+    \item \textbf{Image-Based Learning Module:} OpenCV and PIL will be used to process and display relevant images that help children connect words with their meanings.
+
+    \item \textbf{Text-to-Speech (TTS) Feedback:} Available AI4Bharat speech technologies will be explored to provide spoken feedback in supported regional languages.
+
+    \item \textbf{User Interface:} A child-friendly interface will be developed using Streamlit. A teacher-facing dashboard will also be included to help monitor learning progress.
+\end{itemize}
+
+For Kannada, publicly available resources such as AI4Bharat's IndicCorpus and IndicVoices will be explored for suitable language and speech data. Since structured Tulu NLP resources are limited, the Tulu vocabulary dataset will be compiled manually using publicly available Tulu Academy resources and wordlists. This approach will allow the project to include basic Tulu learning activities despite the limited availability of digital language resources.
+
+Although the system aims to support regional-language literacy, certain limitations need to be considered.
+
+\subsection{Limitations:}
+
+\begin{itemize}
+    \item \textbf{Limited Tulu NLP Resources:} Tulu has limited support in existing Indian-language NLP tools and datasets (Pakray et al., 2025; Kakwani et al., 2024). Therefore, the Tulu component will mainly depend on a manually prepared vocabulary dataset, with limited access to suitable pre-trained language models.
+
+    \item \textbf{Speech Recognition for Children:} Recognizing children's speech can be challenging because of differences in pronunciation, accent, and speaking patterns. Since many existing speech recognition studies focus on adult speech (Jakhar et al., 2024; Wasnik et al., 2024), the system may not recognize every spoken response correctly.
+
+    \item \textbf{Limited Curriculum Coverage:} The knowledge graph will initially cover selected concepts from the KSTB Grade 1--3 curriculum. Therefore, the system will not provide complete learning support for higher grades.
+
+    \item \textbf{Prototype Constraints:} The application will be developed as a prototype for demonstration and evaluation. It may require further optimization before supporting large numbers of users or simultaneous learning sessions.
+\end{itemize}
+
+\section{Relevance and Type}
+
+\subsection{Relevance:}
+
+The National Education Policy (NEP) 2020 emphasizes the importance of using children's home languages or mother tongues during the early stages of education, wherever possible. It also highlights the role of technology in improving access to learning. This project follows these principles by exploring a low-cost, speech-based literacy tutor for Kannada and Tulu. By adjusting lessons according to each child's responses, the system aims to provide additional practice to children who need support, particularly in schools where teachers have limited time for individual instruction. The use of images, audio feedback, and familiar regional languages can also make learning more engaging and accessible. Thus, the project combines AI-based techniques with the practical needs of early literacy education in rural Karnataka.
+
+\subsection{Type:}
+
+This is a software-based project that combines Agentic AI, Natural Language Processing (NLP), Automatic Speech Recognition (ASR), image processing, and adaptive learning. It integrates a knowledge graph for organizing learning concepts, speech-to-text processing for understanding spoken responses, image-based activities for visual learning, and audio feedback for interactive teaching. These components work together to create a tutoring system that can respond to a child's progress and recommend suitable learning activities.
+
+
+\section{Organization of the report}
+
+The report contains four chapters - in Chapter 1, we describe the background, motivation, problem statement, objectives, scope, limitations and relevance of the project. There is a detailed literature survey in Chapter 2 that examines ten research articles - those articles focus on Indic NLP, low resource language processing, ASR for Indian languages plus intelligent tutoring systems. By using a comparative analysis table and identifying research gaps, I conclude this chapter. Chapter 3 provides the Software Requirements Specification. It lists the functional, non functional, interface but also performance requirements. In Chapter 4, I state the conclusions of Phase-I and describe the planned work for Phase-II. The report ends with a reference list as well as appendices that contain plagiarism reports and publication details.
+
+%%%%%%%%%%%%%%%%%%%%%%% Chapter 2: Literature Survey %%%%%%%%%%%%%%%%
+\chapter{Literature Survey}
+
+A thorough literature survey was conducted across the domains of Indic NLP,
+low-resource Dravidian language processing, automatic speech recognition
+for Indian languages, and intelligent tutoring systems. Ten research
+articles were reviewed, forming the theoretical and technical foundation
+for the proposed system. The key findings, methodologies, and limitations
+of each study are summarized in the following sections.
+
+
+%=========================================================
+% ARTICLE 1
+%=========================================================
+
+\section{Sentiment Analysis of Code-Mixed Tulu Comments Using Deep Learning}
+
+This study [13] addresses the severe underrepresentation of Tulu in the NLP
+landscape by constructing a labeled dataset of code-mixed Tulu-Kannada
+social media comments and developing deep learning classifiers for
+sentiment analysis.
+
+\subsection{Brief Findings}
+
+The authors demonstrate that Tulu, despite having approximately two
+million native speakers, lacks annotated corpora or computational tools
+suitable for machine learning. The work is among the first to apply
+neural models specifically to Tulu language text, establishing a
+baseline for future Tulu NLP research.
+
+\subsection{Design/Methodology/Techniques Adopted }
+
+The study employs a Bidirectional Gated Recurrent Unit (BiGRU)
+architecture enhanced with a self-attention mechanism to capture
+long-range dependencies in code-mixed Tulu text. The model was trained
+on a manually annotated corpus of Tulu comments collected from YouTube
+and Facebook. Preprocessing included Unicode normalization for both
+Tulu and Kannada scripts. Baseline comparisons were made against
+standard LSTM and unidirectional GRU models.
+
+\subsection{Results Achieved }
+
+The BiGRU with self-attention model achieved 82 percent classification
+accuracy on the test set, outperforming baseline LSTM and GRU models.
+The study identifies the limited availability of digital Tulu corpora
+as the primary barrier to achieving higher accuracy. This directly
+motivates the dataset compilation effort in the present project.
+
+
+%=========================================================
+% ARTICLE 2
+%=========================================================
+
+\section{Low-Resource Tulu Machine Translation via FLORES-200 and Kannada Transfer Learning}
+
+
+This work [7] extends the FLORES-200 multilingual benchmark to include Tulu,
+enabling quantitative evaluation of Tulu machine translation for the
+first time.
+
+\subsection{Brief Findings }
+
+The authors investigate transfer learning strategies leveraging
+Kannada as a linguistically related high-resource pivot language for
+Tulu. The study demonstrates the viability of cross-lingual transfer
+within the Dravidian language family.
+
+\subsection{Design/Methodology/Techniques Adopted  }
+
+The methodology involves fine-tuning multilingual transformer models,
+specifically NLLB-200, on Tulu-English parallel data augmented through
+Kannada transfer. The FLORES-200 benchmark was extended with 50 Tulu
+sentences translated by native speaker annotators. Both zero-shot and
+few-shot transfer scenarios were evaluated.
+
+\subsection{Results Achieved  }
+
+The transfer learning approach outperformed direct Google Translate
+output by 19 BLEU points on the Tulu-English translation task.
+However, the system shows significant performance degradation on
+longer and complex sentences due to limited training data coverage.
+This reinforces the importance of vocabulary-level resources for Tulu.
+
+
+%=========================================================
+% ARTICLE 3
+%=========================================================
+
+\section{KanHope: A Dataset for Recognizing Hope Speech in Code-Mixed Kannada}
+
+
+This paper [14] introduces KanHope, a manually annotated dataset of
+code-mixed Kannada-English YouTube comments for hope speech detection.
+
+\subsection{Brief Findings }
+
+The dataset contains 6,176 YouTube comments and addresses the
+positive-content side of social media NLP. The work provides a
+validated methodology for constructing annotated Kannada NLP datasets.
+
+\subsection{Design/Methodology/Techniques Adopted  }
+
+The DC-BERT4HOPE model combines BERT-based contextual embeddings with
+additional convolutional layers designed to capture domain-specific
+features of code-mixed Kannada text. Data annotation was performed by
+three trained annotators with inter-annotator agreement measured using
+Cohen's kappa. Text preprocessing included script normalization,
+tokenization using IndicNLP, and stopword removal.
+
+\subsection{Results Achieved  }
+
+DC-BERT4HOPE achieved a weighted F1-score of 0.756, demonstrating the
+viability of BERT-based approaches for low-resource Dravidian NLP
+tasks. The study identifies difficulty with idioms and sarcasm as
+primary challenge areas.
+
+
+%=========================================================
+% ARTICLE 4
+%=========================================================
+
+\section{Enhancing Multilingual ASR Using Whisper with Language Identification Integration}
+
+
+This research [15] investigates the integration of explicit Language
+Identification (LID) modules with OpenAI Whisper to improve multilingual
+speech recognition accuracy across diverse Indian languages.
+
+\subsection{Brief Findings  }
+
+The study demonstrates that language ambiguity is a significant source
+of error for multilingual ASR models. Language-conditioned decoding
+substantially reduces transcription errors and improves speech
+recognition performance.
+
+\subsection{Design/Methodology/Techniques Adopted  }
+
+A language identification module was trained to predict the spoken
+language from short audio segments before passing the input to the
+Whisper ASR decoder. The combined LID-ASR pipeline was evaluated on
+multilingual speech corpora covering Hindi, Tamil, Telugu, Kannada,
+and Marathi. Whisper models in multiple size variants were tested to
+assess the accuracy-latency tradeoff.
+
+\subsection{Results Achieved  }
+
+The LID-augmented Whisper system achieved a 19.1\% improvement in
+Word Error Rate compared to the baseline Whisper model without
+language identification. Performance remains lower for low-resource
+languages with insufficient training representation. This supports
+the use of prompt-based language conditioning for Kannada ASR.
+
+
+%=========================================================
+% ARTICLE 5
+%=========================================================
+
+\section{Comparative Evaluation of MPNet and BERT for Kannada Sentence Retrieval}
+
+
+This study [1] evaluates and compares sentence embedding models,
+specifically MPNet and multilingual BERT, for their effectiveness in
+Kannada sentence retrieval tasks.
+
+\subsection{Brief Findings  }
+
+The study addresses the limited evaluation of Indic sentence embedding
+models in downstream retrieval tasks relevant to machine translation
+and information retrieval pipelines.
+
+\subsection{Design/Methodology/Techniques Adopted  }
+
+Both MPNet and multilingual BERT were fine-tuned on Kannada sentence
+pairs from the AI4Bharat IndicCorpus dataset. Retrieval accuracy was
+measured by evaluating each model's ability to identify semantically
+equivalent Kannada sentences from a candidate pool using cosine
+similarity over sentence embeddings. Code-mixed Kannada test sets were
+also included to evaluate robustness.
+
+\subsection{Results Achieved  }
+
+MPNet achieved 98\% retrieval accuracy on the Kannada sentence
+retrieval benchmark, substantially outperforming BERT. BERT showed
+particular weakness in code-mixed Kannada contexts, indicating its
+limitations for real-world rural Karnataka use cases where language
+mixing is common.
+
+
+%=========================================================
+% ARTICLE 6
+%=========================================================
+
+\section{RAG-Enhanced Intelligent Tutoring System Using GPT-3.5 for Domain-Specific Education}
+
+
+This work [2] proposes an intelligent tutoring system that integrates
+Retrieval-Augmented Generation (RAG) with GPT-3.5 to provide
+contextually accurate and domain-specific tutoring responses.
+
+\subsection{Brief Findings  }
+
+The system addresses the tendency of large language models to
+hallucinate domain-specific educational facts, which is a critical
+limitation for deployment in educational environments.
+
+\subsection{Design/Methodology/Techniques Adopted  }
+
+The ITS retrieves relevant pedagogical content from a structured
+knowledge base using vector similarity search before generating
+responses using GPT-3.5. The retrieval pipeline uses FAISS for
+efficient document indexing. The generation component is guided by
+the retrieved context to ensure factual grounding.
+
+\subsection{Results Achieved  }
+
+The RAG-ITS achieved 94\% factual accuracy on domain-specific
+educational questions, significantly outperforming vanilla GPT-3.5
+without retrieval augmentation. The system showed limitations in
+completeness for advanced topics where knowledge-base coverage was
+sparse. This motivates the use of graph-based lesson selection in the
+present project.
+
+
+%=========================================================
+% ARTICLE 7
+%=========================================================
+\newpage
+\section{Adaptive Intelligent Tutoring System with NLP-Driven Feedback for STEM Education}
+
+
+This study [3] presents an adaptive Intelligent Tutoring System (ITS) for
+STEM education at the university level. It incorporates NLP modules
+for automatic student response assessment and personalized feedback
+generation.
+
+\subsection{Brief Findings }
+
+The system tracks student performance across topics and dynamically
+adjusts content difficulty. It represents an example of the
+perceive-reason-act architecture adopted in the proposed project.
+
+\subsection{Design/Methodology/Techniques Adopted  }
+
+The ITS employs semantic similarity models to assess free-text student
+responses against reference answers and generates targeted feedback
+based on identified conceptual gaps. An adaptive algorithm adjusts
+the difficulty and type of problems based on the student's historical
+performance profile.
+
+\subsection{Results Achieved  }
+
+The adaptive ITS demonstrated improved learning precision in STEM
+subjects compared to static curriculum delivery. Students showed
+faster progression through prerequisite concepts. However, the system
+was designed exclusively for university-level students and was not
+validated for younger learners or non-text-based interactions.
+
+
+%=========================================================
+% ARTICLE 8
+%=========================================================
+\newpage
+\section{Systematic Review of Intelligent Tutoring Systems: Learning Outcomes Across Contexts}
+
+
+This systematic literature [4] review synthesizes findings from 28
+empirical Intelligent Tutoring System studies published between 2015
+and 2024.
+
+\subsection{Brief Findings }
+
+The review evaluates the educational effectiveness of intelligent
+tutoring systems across different subjects and learner populations.
+It provides evidence that adaptive and individualized tutoring
+generally outperforms non-adaptive instruction.
+
+\subsection{Design/Methodology/Techniques Adopted  }
+
+The review followed PRISMA guidelines and searched IEEE Xplore, ACM
+Digital Library, and Google Scholar for empirical ITS studies with
+quantitative learning outcome measures. Studies were coded based on
+subject domain, learner age, adaptation mechanism, and intervention
+duration.
+
+\subsection{Results Achieved }
+
+The review found generally positive learning outcomes across ITS
+implementations, with adaptive systems consistently outperforming
+static digital learning tools. A significant limitation identified was
+that most studies relied on short-term interventions of fewer than
+eight weeks, making long-term impact assessment difficult.
+
+
+%=========================================================
+% ARTICLE 9
+%=========================================================
+\newpage
+\section{Case Study Analysis of AI Tutoring Systems: Personalization, Privacy, and Equity}
+
+
+This case study [5] analysis examines five deployed AI tutoring systems,
+evaluating their approaches to personalized learning, data privacy,
+and equitable access for diverse student populations.
+
+\subsection{Brief Findings}
+
+The work identifies practical tensions between personalization depth
+and student data protection that are directly relevant to school
+deployment contexts.
+
+\subsection{Design/Methodology/Techniques Adopted }
+
+A qualitative case study methodology was applied, with structured
+analysis of each system's pedagogical approach, data architecture,
+and reported outcome metrics. The analysis framework was based on
+established ITS evaluation criteria and educational technology equity
+frameworks.
+
+\subsection{Results Achieved  }
+
+AI tutoring systems demonstrated improved personalized learning
+outcomes across the studied cases, with adaptive path selection
+showing the strongest effect on struggling students. Privacy and bias
+concerns were identified as significant unresolved challenges,
+particularly for systems deployed with younger student populations.
+
+
+%=========================================================
+% ARTICLE 10
+%=========================================================
+\newpage
+\section{Improving Whisper-Based ASR for Indian Languages Through Prompt Engineering}
+ 
+This study [6] systematically evaluates prompt-tuning strategies for
+adapting OpenAI Whisper to improve speech recognition accuracy across
+multiple Indian languages.
+
+\subsection{Brief Findings}
+
+The research addresses the performance gap between high-resource and
+low-resource language support in base Whisper models. The study
+establishes prompt tuning as a practical and compute-efficient
+adaptation method that does not require model weight updates.
+
+\subsection{Design/Methodology/Techniques Adopted }
+
+The authors evaluated language-specific text prompts, phonetic hint
+prompts, and domain priming prompts for their effect on Whisper's
+recognition accuracy across five Indian languages. Experiments were
+conducted using IndicVoices and MUCS datasets. Multiple Whisper model
+sizes, from tiny through large, were tested.
+
+\subsection{Results Achieved }
+
+Prompt-tuning strategies improved ASR accuracy across all tested
+Indian language models, with the most consistent gains observed for
+medium and large Whisper variants. The study notes that child speech
+recognition remains unaddressed because the evaluation was conducted
+on adult read speech corpora. This gap directly motivates the
+experimental evaluation of Whisper's child speech performance in
+Phase-II.
+
+
+%=========================================================
+% COMPARISON TABLE
+%=========================================================
+
+\newpage
+\section{Comparision Table}
+
+%=========================================================
+% TABLE - PART 1
+%=========================================================
+Tables 2.1 
+present the consolidated comparison of the reviewed research articles,
+including the problem addressed, implementation approach, results, and
+limitations. The first table presents the comparison of the first five
+research articles, while the second table presents the remaining five
+research articles.
+
+\begin{table}[htbp]
+    \caption{Comparison of Existing Work and Gap Identification }
+    \label{tab:comparison_part1}
+    \centering
+    \resizebox{\linewidth}{!}{
+    \begin{tabular}{|m{4.5cm}|m{4.0cm}|m{4.5cm}|m{4.0cm}|}
+        \hline
+        \textbf{Project Title and Author} &
+        \textbf{Problem Addressed} &
+        \textbf{Implementation and Results} &
+        \textbf{Limitations/Future Scope} \\
+        \hline
+
+        Sentiment Analysis of Code-Mixed Tulu Comments Using Deep Learning
+        -- Anusha M D et al., 2025 &
+        Severe underrepresentation of Tulu in NLP and limited annotated
+        Tulu resources. &
+        BiGRU with self-attention was applied to code-mixed Tulu
+        comments and achieved 82\% classification accuracy. &
+        Limited availability of digital Tulu corpus. \\
+        \hline
+
+        Low-Resource Tulu Machine Translation via FLORES-200 and Kannada
+        Transfer Learning -- Narayanan and Aepli, 2024 &
+        Lack of resources and benchmarks for Tulu machine translation. &
+        NLLB-200 and Kannada transfer learning were used. The approach
+        outperformed Google Translate by 19 BLEU points. &
+        Performance drops for longer sentences. \\
+        \hline
+
+        KanHope: A Dataset for Recognizing Hope Speech in Code-Mixed
+        Kannada -- Hande et al., 2021 &
+        Limited annotated resources for code-mixed Kannada NLP. &
+        KanHope dataset and DC-BERT4HOPE model achieved a weighted
+        F1-score of 0.756. &
+        Difficulty with idioms and sarcasm. \\
+        \hline
+
+        Enhancing Multilingual ASR Using Whisper with Language
+        Identification Integration -- Jakhar et al., 2024 &
+        Language ambiguity in multilingual speech recognition. &
+        LID was integrated with Whisper and achieved 19.1\% improvement
+        in Word Error Rate. &
+        Lower performance for low-resource languages. \\
+        \hline
+
+        Comparative Evaluation of MPNet and BERT for Kannada Sentence
+        Retrieval -- Rohith et al., 2025 &
+        Limited evaluation of sentence embedding models for Kannada. &
+        MPNet achieved 98\% retrieval accuracy and outperformed BERT. &
+        BERT showed weakness in code-mixed Kannada contexts. \\
+        \hline
+
+          RAG-Enhanced Intelligent Tutoring System Using GPT-3.5
+        -- Liu et al., 2025 &
+        Hallucination of domain-specific educational information by
+        language models. &
+        RAG with FAISS and GPT-3.5 achieved 94\% factual accuracy. &
+        Limited completeness when knowledge-base coverage is sparse. \\
+        \hline
+
+        Adaptive Intelligent Tutoring System with NLP-Driven Feedback
+        -- Villegas-Ch et al., 2025 &
+        Need for personalized and adaptive learning. &
+        NLP-based response assessment and adaptive difficulty improved
+        learning precision. &
+        Designed mainly for university-level students. \\
+        \hline
+
+                Systematic Review of Intelligent Tutoring Systems
+        -- Letourneau et al., 2025 &
+        Evaluation of educational effectiveness of ITS across contexts. &
+        Review of 28 empirical ITS studies showed generally positive
+        learning outcomes. &
+        Most studies used short-term interventions. \\
+        \hline
+
+    \end{tabular}
+    }
+\end{table}
+
+\newpage
+
+\begin{table}[htbp]
+\resizebox{\linewidth}{!}{
+    \begin{tabular}{|m{4.5cm}|m{4.0cm}|m{4.5cm}|m{4.0cm}|}
+        \hline
+        \textbf{Project Title and Author} &
+        \textbf{Problem Addressed} &
+        \textbf{Implementation and Results} &
+        \textbf{Limitations/Future Scope} \\
+        \hline
+
+
+        Case Study Analysis of AI Tutoring Systems
+        -- Naayini, 2025 &
+        Personalization, privacy, and equity issues in AI tutoring. &
+        Five AI tutoring systems were analyzed and adaptive
+        personalization showed positive outcomes. &
+        Privacy and bias remain significant concerns. \\
+        \hline
+
+        Improving Whisper-Based ASR for Indian Languages Through Prompt
+        Engineering -- Wasnik et al., 2024 &
+        Performance gap between high-resource and low-resource Indian
+        languages in ASR. &
+        Prompt tuning improved Whisper ASR performance across Indian
+        languages. &
+        Child speech recognition was not addressed. \\
+        \hline
+
+    \end{tabular}
+    }
+\end{table}
+
+%=========================================================
+% GAPS IDENTIFIED
+%=========================================================
+
+\section{Gap's Identified and Addressed}
+
+The literature survey identified the following major gaps that are
+addressed by the proposed system:
+
+\begin{enumerate}
+
+    \item \textbf{Linguistic Exclusion:}
+    Tulu is entirely absent from existing Indic NLP pipelines and
+    annotated datasets.
+
+    \item \textbf{Acoustic Mismatch:}
+    Current ASR research focuses mainly on adult speech, leaving the
+    phonetic inconsistencies of children's voices unaddressed.
+
+    \item \textbf{Modality Bias:}
+    Existing Intelligent Tutoring Systems are text-heavy and fail to
+    adequately support pre-literate learners who rely on oral and
+    visual cues.
+
+    \item \textbf{Ontological Deficiency:}
+    Domain-specific knowledge graphs for Kannada phonemic curricula
+    and Tulu vocabulary prerequisites are limited.
+
+    \item \textbf{Contextual Neglect:}
+    Existing AI tutors lack optimization for the specific rural
+    connectivity and digital literacy levels of local stakeholders.
+
+\end{enumerate}
+
+
+%=========================================================
+% SUMMARY
+%=========================================================
+
+\section{Summary}
+
+This chapter presented a literature survey of ten research articles covering Tulu and Kannada Natural Language Processing, multilingual Automatic Speech Recognition, sentence retrieval, and Intelligent Tutoring Systems. The reviewed studies highlighted the underrepresentation of Tulu in computational resources, the effectiveness of Whisper-based ASR with prompt tuning for Indian languages, and the benefits of adaptive and personalized intelligent tutoring systems. The survey also identified key research gaps, including limited Tulu datasets, the lack of child-speech-focused ASR, text-heavy tutoring systems, limited domain-specific knowledge graphs, and the need for systems suitable for rural learning environments. These gaps motivate the development of the proposed Interactive AI Tutor for Kannada and Tulu Vernacular Literacy. The next chapter presents the Software Requirements Specification (SRS) of the proposed system, covering its functional and non-functional requirements, system interfaces, and performance requirements.
+%%%%%%%%%%%%%%%%%%%%% Chapter 3: SRS %%%%%%%%%%%%%%%%%%%%%
+
+\chapter{Software Requirements Specification}
+ 
+
+This chapter describes the requirements of the proposed literacy tutor, including the functions it should perform and the qualities it should maintain. The requirements are organized around three main areas: the needs of learners, the needs of teachers, and the requirements for deploying and maintaining the application. These requirements will guide the system design in Chapter 4 and the testing process described in Chapter 6.
+
+\section{Functional Requirements}
+
+Functional requirements describe the tasks the system must perform in response to user actions or specific situations. For clarity, the requirements are divided into learner-facing and teacher-facing functions. Each requirement is assigned an identifier so that it can be referred to during system design and testing.
+
+\subsection{User Functions}
+
+\begin{itemize}
+
+    \item \textbf{User Registration and Login:}
+    Learners shall be able to create an account using their name,
+    username, and password and sign in using their credentials.
+    Entering a teacher's class code during registration shall be
+    optional, and learners shall be able to join a class later.
+\newpage
+    \item \textbf{Language Selection and Progress Management:}
+    Learners shall be able to select Kannada or Tulu after signing in.
+    The selected language and learning progress shall be stored
+    separately for each language.
+
+    \item \textbf{Adaptive Lesson Navigation:}
+    The system shall select learning concepts according to the
+    sequence defined in the cognitive map. Letters shall precede
+    words, followed by numbers and subsequent learning stages.
+    Words shall be grouped by their starting letters and arranged
+    alphabetically, while numbers shall follow counting order.
+
+    \item \textbf{Interactive Lesson Display:}
+    The system shall display learning items with their transliteration
+    and English meaning. Tulu letters shall be presented in
+    Tulu-Tigalari script with the corresponding Kannada letter.
+    Word lessons shall include photographs and related words, while
+    number lessons shall display Kannada numerals with counting beads.
+
+    \item \textbf{Pronunciation Assistance:}
+    Learners shall be able to listen to the correct pronunciation
+    of each learning item. Letter pronunciation shall be played twice
+    to support recognition and practice.
+
+    \item \textbf{Speech Recording and Validation:}
+    Learners shall be able to record spoken answers using the browser
+    microphone. Before speech recognition, the system shall reject
+    unreadable recordings, recordings shorter than 0.35 seconds or
+    longer than 15 seconds, and recordings that are too quiet to
+    contain speech. Rejected recordings shall not count as attempts.
+
+    \item \textbf{Speech Recognition and Answer Evaluation:}
+    The system shall convert valid recordings into text and compare
+    the recognized text with the expected answer. An answer shall be
+    accepted when its similarity score is at least 0.65 and no other
+    learning item matches the transcript more closely.
+\newpage
+    \item \textbf{Learning Feedback and Retry Support:}
+    The system shall inform learners whether their answers are
+    accepted and display the recognized transcript. When another
+    attempt is required, the system shall provide an appropriate
+    explanation and allow the learner to try again.
+
+    \item \textbf{Learning Progress and Mastery Tracking:}
+    The system shall record valid attempts, scores, and recognized
+    transcripts and update the learner's mastery of each concept.
+    Learners who answer correctly shall be allowed to proceed to
+    the next concept. The system shall display progress across
+    learning stages and notify learners when a stage is completed.
+
+    \item \textbf{Difficult Concept Management:}
+    Concepts that remain unmastered after six recorded attempts
+    shall be marked as parked and excluded from the immediate
+    learning sequence. Parked concepts shall not be considered
+    mastered, and the teacher shall be notified. The five letters
+    that cannot be scored reliably shall not be marked as incorrect.
+
+\end{itemize}
+
+\subsection{Teacher Functions}
+
+\begin{itemize}
+
+    \item \textbf{Teacher Registration and Authentication:}
+    Teachers shall register using the deployment-configured teacher
+    PIN. Teacher registration shall remain disabled if the PIN has
+    not been configured.
+
+    \item \textbf{Class Creation and Learner Management:}
+    Each teacher shall receive a unique six-character class code.
+    Learners entering the code shall be added to the corresponding
+    class. If a learner joins another teacher's class later, the
+    learner shall be moved to that class.
+
+    \item \textbf{Class Performance Dashboard:}
+    Teachers shall be able to view an overview of their own class,
+    including overall learning progress, individual performance,
+    difficult concepts, daily activity charts, and learning insights
+    presented in simple language. The dashboard shall support
+    exporting class data as a CSV file.
+
+    \item \textbf{Individual Learner Progress Analysis:}
+    Teachers shall be able to view detailed information about
+    individual learners, including mastery levels, alphabet progress,
+    word-topic progress, concepts requiring additional practice,
+    unsuccessful response transcripts, position in the cognitive map,
+    and complete attempt history. Individual learner data shall be
+    exportable as a CSV file.
+
+    \item \textbf{Learning Support and Monitoring:}
+    Teachers shall be able to identify learners who require additional
+    practice by reviewing parked concepts, unsuccessful attempts,
+    and progress reports.
+
+\end{itemize}
+
+\subsection{Security and Access Control}
+
+\begin{itemize}
+
+    \item \textbf{Role-Based Access and Data Privacy:}
+    The system shall maintain separate learner and teacher roles.
+    Learners shall not have access to teacher dashboards, and teachers
+    shall only be permitted to view learner information belonging to
+    their own classes.
+
+\end{itemize}
+
+\section{Non-Functional Requirements}
+
+Non-functional requirements describe the qualities the system should maintain while performing its functions. Since the tutor is intended for young children and may be used in classrooms with limited internet connectivity, usability, fairness, privacy, and offline operation are particularly important.
+
+\begin{itemize}
+    \item \textbf{Usability:} The application shall be simple enough for children who are still learning to read. Large text, clear audio prompts, and pictures shall be used to reduce the need for written instructions and adult assistance.
+
+    \item \textbf{Fairness:} The system shall avoid marking an answer incorrect when the problem is caused by a poor recording or a speech recognition error. Unclear responses shall be handled through another attempt rather than an automatic penalty.
+
+    \item \textbf{Offline Operation:} Once the speech recognition model has been downloaded, speech recognition and answer scoring shall work locally without requiring an internet connection.
+
+    \item \textbf{Portability:} The application shall support both Windows and Linux environments. It shall also support deployment through Docker.
+
+    \item \textbf{Maintainability:} Learning content shall be stored separately from the application code. Scripts shall generate the curriculum data as CSV files, validate the data automatically, and allow the application to load it during startup.
+\end{itemize}
+
+\subsection{Safety Requirements}
+
+The following requirements are intended to protect learner information, maintain secure access, and ensure that the application is suitable for classroom use.
+
+\begin{itemize}
+    \item \textbf{Local Data Protection:} Speech recognition shall run on the machine hosting the tutor, and recorded audio shall not be sent to external services. The database containing learner names and progress shall not be committed to version control or included in a Docker image.
+
+    \item \textbf{Password Security:} Passwords shall be stored as salted, memory-hard hashes using scrypt~\cite{22}. Password comparisons shall be performed in constant time. Repeated unsuccessful sign-in attempts shall temporarily lock the account.
+
+    \item \textbf{Role Verification:} The system shall retrieve the user's role from the database for every request. Client-side changes shall not be allowed to grant a learner access to teacher functions.
+
+    \item \textbf{Error Handling:} Unexpected errors shall be displayed as short, user-friendly messages. Internal details such as server paths and stack traces shall not be exposed to users.
+\end{itemize}
+
+\subsection{Performance Requirements}
+
+The system shall provide visible feedback whenever an operation takes noticeable time to complete.Operations such as loading the speech recognition model, processing recordings, generating audio, and hashing passwords shall display a progress indicator and a running timer where appropriate. This will help users understand that the application is still working rather than appearing unresponsive. The measurable performance targets are described in Section 3.5.
+
+\section{User Interface Design}
+
+The interface is designed for two groups of users: children who are learning basic literacy and teachers who need to monitor their progress. The following principles guide the design.
+
+\begin{itemize}
+    \item \textbf{Separate Entry Points:} The landing page shall provide separate options for ``Start Learning'' and ``Teacher Sign In''. This helps each user access the functions intended for them.
+
+    \item \textbf{Simple Lesson Layout:} The learner interface shall focus on one lesson at a time. Each lesson card shall display the learning item in large text, its transliteration and meaning, a button to play the pronunciation, and a microphone control for recording an answer.
+
+    \item \textbf{Script Support:} Kannada text shall use the Noto Sans Kannada font, with Nirmala UI as a fallback. Tulu-Tigalari characters shall use the Mallige font, which shall be provided with the application.
+
+    \item \textbf{Responsive Layout:} The interface shall adapt to different screen sizes so that the tutor can be used on mobile phones and laptops.
+
+\end{itemize}
+
+\newpage
+\section{Hardware and Software Requirements}
+
+\subsection{Hardware Requirements}
+
+Table~\ref{tab:hardware_requirements} presents the hardware requirements for the system.
+
+\begin{table}[htbp]
+\centering
+\caption{Hardware Requirements}
+\label{tab:hardware_requirements}
+\begin{tabular}{|p{4cm}|p{9cm}|}
+\hline
+\textbf{Item} & \textbf{Requirement} \\
+\hline
+Machine running the tutor &
+An x86-64 processor. Development and evaluation were performed on an Intel Core i5-10200H processor with 4 cores at 2.4 GHz, 7.8 GB RAM, and no dedicated GPU. \\
+\hline
+Storage &
+Approximately 250 MB for the speech recognition model, in addition to the application files, vocabulary lists, photographs, and audio cache. \\
+\hline
+Learner's device &
+A device with a modern web browser, a microphone, and a speaker or headphones. \\
+\hline
+Network &
+An internet connection is needed to download the speech model and generate audio for items that are not already cached. \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Software Requirements}
+
+Table~\ref{tab:software_requirements} lists the software and libraries required to run the application.
+
+\begin{table}[htbp]
+\centering
+\caption{Software Requirements}
+\label{tab:software_requirements}
+\begin{tabular}{|p{4cm}|p{9cm}|}
+\hline
+\textbf{Item} & \textbf{Requirement} \\
+\hline
+Operating System &
+Windows 10/11 or Linux. Development was carried out on Windows 11. \\
+\hline
+Programming Language &
+Python 3.11. \\
+\hline
+Python Libraries &
+Streamlit 1.49.1, faster-whisper 1.2.1, CTranslate2 4.8.1, RapidFuzz 3.14.5, indic-transliteration 2.3.82, NetworkX 3.5, pandas 2.3.3, NumPy 1.26.4, Pillow 11.3.0, gTTS 2.5.4, and python-dotenv 1.2.2. \\
+\hline
+Linux Packages &
+ffmpeg and libgomp1. \\
+\hline
+Containerization &
+Docker is optional and may be used for self-contained deployment. \\
+\hline
+Browser &
+A modern browser that supports microphone access. When accessed from a device other than the local host, the application must be served over HTTPS for microphone access to work. \\
+\hline
+\end{tabular}
+\end{table}
+\newpage
+\section{Performance Requirements}
+
+The following performance targets were established for the tutor running on the CPU of the development laptop. These targets will be used to evaluate the system during testing.
+
+\begin{itemize}
+    \item \textbf{Recognition Latency:} The time required to transcribe a spoken answer should not exceed 5 seconds.
+
+    \item \textbf{Lesson Selection:} Selecting the next concept from the cognitive map should take no more than 500 milliseconds.
+
+    \item \textbf{Recording Validation:} Checking and trimming a recording should add only a small amount of time compared with the speech recognition process.
+
+    \item \textbf{Recognition of Learning Items:} Every curriculum item that the system is designed to score should be recognized correctly when its own model pronunciation is played into the system.
+
+    \item \textbf{Fairness of Recording Validation:} A quiet but clearly spoken answer should be accepted, while a recording containing no speech should be rejected.
+\end{itemize}
+
+Chapter 6 presents the test results and discusses how well the system meets these performance targets.
+
+\section{Summary}
+
+This chapter presented the functional and non-functional requirements of the proposed literacy tutor. The seventeen functional requirements describe the main features available to learners and teachers, including account management, language selection, lesson presentation, speech recognition, progress tracking, and classroom monitoring.The non-functional requirements address usability, fairness, privacy, offline operation, portability, and maintainability.
+
+
+%%%%%%%%%%%%%%%%%%%%% Chapter 4: System Design %%%%%%%%%%%%%%%%%
+\newpage
+ \chapter{System Design}
+
+ 
+ \section{Abstract Design}
+
+ \subsection{Architectural diagram}
+\par
+The figure illustrates the overall architecture and workflow of the proposed Interactive AI Tutor for Kannada and Tulu Vernacular Literacy. The system follows four major stages: Perception, Reasoning, Decision, and Action, to provide personalized and adaptive learning for children. Learners interact with a Streamlit-based interface that displays Kannada letters and words, Tulu equivalents, transliterations, images, and audio playback. Spoken responses are processed using Automatic Speech Recognition (ASR) with the faster-whisper framework and a Kannada fine-tuned Whisper model. The recognized text undergoes transliteration and normalization using Indic transliteration techniques, including IAST, before being evaluated by the Evaluation Engine. This engine uses string similarity techniques, such as Levenshtein distance and RapidFuzz, to compare responses with expected answers. Meanwhile, the Cognitive Knowledge Graph organizes letters, words, numbers, and phrases along with their prerequisite relationships, using a dataset containing Kannada and Tulu vocabulary, images, and audio resources.
+Based on the evaluation results and learner mastery scores, the Adaptive Engine selects appropriate learning concepts and recommends subsequent lessons according to the learner’s progress. The Visual Module provides image-based learning materials, while the Text-to-Speech (TTS) Module generates audio feedback using gTTS to support interactive learning. An SQLite database stores learner accounts, progress records, mastery scores, and session history, enabling continuous tracking of learning performance. The Teacher Dashboard displays class progress, alphabet-level performance, difficult words, and CSV export options to help educators monitor student development. The continuous learning loop connects response evaluation, progress updates, adaptive lesson selection, and content delivery, allowing the system to adjust subsequent learning activities based on the learner’s needs. By integrating speech recognition, intelligent evaluation, knowledge representation, adaptive learning, and multimedia feedback, the proposed system aims to strengthen foundational Kannada and Tulu literacy, particularly among children in rural communities.
+
+ \begin{figure}[hbtp]
+\centering
+\includegraphics[width=6.5 in,height=5in]{proj29.jpg}
+\caption{Architecture and Workflow of the Agentic AI-Based Interactive Kannada–Tulu Literacy Tutor}
+\end{figure}
+
+\newpage
+
+\section{Proposed system}
+\vspace{1in}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.9\textwidth, height=1.0\textheight, keepaspectratio]{projflow2.jpg}
+    \caption{Flowchart of the Interactive AI Tutor}
+    \label{fig:flowchart}
+\end{figure}
+\newpage
+\par Figure 4.2 traces one session. After sign-in the learner picks Kannada or Tulu, and the tutor chooses the next concept from the cognitive map; when none is left, the track is complete. The learner may play the model audio and then records an answer. A recording that is too short, too long or too quiet is a free retry. A usable one is transcribed by the Kannada Whisper model and scored. If the score reaches 0.65 and no other item matches better, the answer is correct, mastery is updated and the next concept is chosen. Otherwise a low-confidence transcript is a free retry, and the first two confident misses only show "not quite". From the third miss on, each wrong attempt is logged, and after six logged attempts the concept is parked and the teacher is told.
+
+
+\section{Functional Design}
+
+\subsection{Modular design diagram}
+\begin{figure}[hbtp]
+\centering
+\includegraphics[width=6 in,height=4in]{Projdes1.png}
+\caption{Modular design diagram for AI Tutor}
+\end{figure}
+\newpage
+\par Figure 4.3 divides the system into three groups of modules. The learner
+module contains everything a child interacts with: signing up, choosing a
+track, the lesson card with its Listen button, the recorder and feedback, the
+stage strip, and the box for joining a class. The teacher module contains
+the teacher’s sign-up with the PIN, the class code, the class overview, the
+item-difficulty and trend views, the view of one child, and the CSV exports.
+Both rest on the core services: the cognitive map and sequencer, the
+capture gate and recogniser, the scoring and outcome policy, the mastery
+store, the media services, and the conversion of Tulu letters to the Tulu Tigalari script. The core services have no user interface of their own, which is why they can be exercised directly by the automated tests.
+
+\subsection{Summary}
+\par 
+\noindent
+\textbf{Learner model}
+\\For every learner and concept the database stores a mastery score
+$m \in [0,1]$ and a count of logged attempts. A logged attempt
+with outcome $y \in \{0,1\}$ updates the score as an exponential
+moving average,
+
+\begin{equation}
+    m \leftarrow (1-\alpha)m + \alpha y,
+    \qquad \alpha = 0.75, \end{equation}
+
+
+and the concept counts as mastered when $m \geq 0.7$.
+Because $\alpha$ is larger than the mastery threshold, one correct
+answer masters a concept from any earlier state, while a later
+wrong answer lowers the score and shows the teacher that the child
+has slipped. A concept that is not mastered after six logged attempts
+is parked. Together, mastered and parked concepts form the
+\textit{cleared} set from which the next lesson is chosen.
+%%%%%%%%%%%%%%%%%%%%% Chapter 5: Implementation %%%%%%%%%%%%%%%%%%
+
+\chapter{Implementation}
+
+This chapter explains the implementation of the proposed system, including the software, hardware, frameworks, programming languages and tools used.
+
+\section{Software Used with Justification}
+
+\subsection{Frontend Development}
+
+The user interface is developed using Streamlit 1.49.1, a Python framework that provides interactive web pages and audio recording facilities. CSS is used for styling, including Kannada and Tulu fonts, responsive layouts and loading indicators.
+
+\subsection{Backend Development}
+
+The backend is developed using Python with separate modules for different functionalities:
+
+\begin{itemize}
+    \item \textbf{NetworkX:} Manages the curriculum graph and learning sequence.
+    \item \textbf{PyAV and NumPy:} Process and validate audio recordings.
+    \item \textbf{faster-whisper:} Recognises spoken Kannada and Tulu.
+    \item \textbf{RapidFuzz:} Evaluates pronunciation accuracy.
+    \item \textbf{SQLite:} Stores user accounts, learning progress and attempts.
+    \item \textbf{gTTS:} Generates reference speech audio.
+    \item \textbf{SVG:} Creates counting cards, colour swatches and graph visuals.
+\end{itemize}
+
+Additional scripts are used to generate curriculum data, process images and prepare speech models.
+
+\subsection{Framework Used}
+
+The main frameworks used are:
+
+\begin{itemize}
+    \item \textbf{Streamlit:} Provides the interactive user interface and manages session states.
+    
+    \item \textbf{faster-whisper:} Performs speech recognition using an 8-bit quantised model on the CPU, reducing memory usage and eliminating GPU requirements.
+    
+    \item \textbf{NetworkX:} Manages the learning graph, checks concept dependencies and supports the teacher's graph view.
+\end{itemize}
+
+\subsection{Coding Languages Used for Development}
+
+\begin{itemize}
+    \item \textbf{Python 3.11:} Used for application logic, speech processing, data generation and testing.
+    
+    \item \textbf{SQL (SQLite):} Used to store and retrieve user details, attempts and learning progress.
+    
+    \item \textbf{HTML and CSS:} Used to design lesson cards, charts and the user interface.
+    
+    \item \textbf{SVG:} Used to generate counting cards, colour swatches and graph diagrams.
+\end{itemize}
+
+\subsection{Operating System}
+
+The system was developed and tested on Windows 11 and also supports Linux. A Docker container using Python 3.11-slim includes the required dependencies and speech model for offline execution.
+
+\section{Hardware Used with Justification}
+
+The system was developed and tested on a laptop with an Intel Core i5-10200H processor, 7.8 GB RAM and no dedicated GPU. This configuration demonstrates that the application can run on ordinary hardware. The speech model occupies approximately 242 MB, and learners only require a browser, microphone and speaker.
+
+The hardware selection is justified by the following points:
+
+\begin{enumerate}
+    \item \textbf{Low Hardware Requirements:} Runs without high-end processors or dedicated GPUs.
+    
+    \item \textbf{Offline Operation:} Works without continuous internet connectivity once resources are available locally.
+    
+    \item \textbf{Reduced Storage:} The quantised speech model requires only about 242 MB.
+    
+    \item \textbf{Device Compatibility:} Supports laptops, desktops and smartphones through a browser-based interface.
+\end{enumerate}
+
+
+
+\section{Algorithm/procedures used in the project in different modules }
+\par 
+\subsection{Next-concept selection}
+Algorithm 1 chooses a learner’s next concept. It first computes the cleared set C (mastered or parked concepts), then searches the graph breadthfirst from the roots and from the successors of cleared concepts to find the frontier: uncleared concepts all of whose prerequisites are cleared. The frontier is sorted by a teaching-order key, and its first member is returned.
+
+\newpage
+\begin{figure}[hbtp]
+\centering
+\includegraphics[width=5in,height=5in]{proj10.jpeg}
+\caption{Algorithm 1}
+\end{figure}
+
+The sort key places the stage first, so that no word is offered until the whole alphabet is cleared, even if a word’s own letter is already done. In the word stage, group(v) is the alphabet position of the letter the word descends from, so all the words of one letter are taught together; in the number stage it is the number itself, so counting proceeds in order. The search visits each node and edge at most once. Because every concept leaves the frontier after at most six logged attempts, a learner finishes a track in a bounded number of attempts, whatever their accuracy.
+
+\subsection{Mastery Update}
+
+After every logged attempt, the mastery update process reads the
+learner's current score $m$ and attempt count for the concept,
+applies Equation~(4.1) with $\alpha = 0.75$, increments the
+attempt count, and inserts a row into the attempts table holding
+the similarity score, the outcome, the timestamp, and the transcript.
+Both writes are made in a single transaction.
+
+\subsection{Capture Gate}
+
+
+
+\begin{figure}[hbtp]
+\centering
+\includegraphics[width=5in,height=5in]{proj11.jpeg}
+\caption{Algorithm 2}
+\end{figure}
+Algorithm~2 checks a recording before it reaches the recogniser.
+Its decisions are based on the signal-to-noise ratio rather than
+on absolute loudness, because loudness depends mostly on the
+microphone's gain and the child's distance from it.
+
+
+
+\section{Coding/Pseudocodes}
+
+\subsection{Introduction}
+
+The coding phase converts the design into a working program.
+The tutor is developed using small, well-organized modules,
+separate curriculum data, and automated tests to ensure
+readability, maintainability and reliability.
+
+\subsection{Programming Style}
+
+The following coding conventions were followed:
+
+\begin{itemize}
+
+    \item \textbf{Names:}
+    Meaningful function and variable names are used, such as
+    \texttt{get\_next\_concept} and
+    \texttt{score\_pronunciation}. Constants are written in
+    capital letters.
+
+    \item \textbf{Control Constructs:}
+    Early returns and simple conditional statements are used
+    to handle errors and control program flow.
+
+    \item \textbf{Information Hiding:}
+    Each module manages its own data through functions.
+    Database and authentication operations are handled
+    separately from the user interface.
+
+    \item \textbf{User-Defined Types:}
+    Named constants represent attempt outcomes, retry reasons
+    and user roles. A dedicated \texttt{AuthError} exception
+    handles account-related errors.
+
+\end{itemize}
+
+
+
+
+\section{Summary}
+
+This chapter described the implementation of the tutor: Streamlit for the interface; Python modules for the cognitive map, the speech pipeline, storage and media; faster-whisper on CTranslate2 for CPU-only recognition; and SQLite for storage, all running on an ordinary laptop. 
+
+%%%%%%%%%%%%%%%%%%%%% Chapter 6: Results and Discussion %%%%%%%%%%%%%
+\chapter{Results and Discussion}
+\section{Results}
+\subsection{The learner’s interface}
+A learner creates an account with a name, a username and a password (Figure 6.1). The class code is optional at this point: a child can join a class later from the side panel. The learner form contains no teacher PIN field; teacher accounts are created only through the separate teacher entry point.
+
+
+\begin{figure}[htp]
+\centering
+\includegraphics[width=5in,height=4in]{proj14.jpg}
+\caption{Sign in page }
+\end{figure}
+\newpage
+After signing in, the learner chooses a track (Figure 6.2). The Kannada track holds 243 concepts in five stages and the Tulu track 161 concepts in four stages; progress in each is kept separately.
+
+\begin{figure}[htp]
+\centering
+\includegraphics[width=4in,height=5in]{proj30.jpeg}
+\caption{Choice of track: Kannada or Tulu}
+\end{figure}
+
+Figure 6.3 shows the first stage. The stage strip at the top shows the five Kannada stages (four for Tulu), with every later stage locked until the alphabet is complete, and the side panel shows the learner’s progress, the box for a class code and the language switch. A letter card shows the letter on its own, its transliteration and a short description, and asks for just the letter rather than an example word.
+
+
+
+
+
+\newpage
+\begin{figure}[htp]
+\centering
+\includegraphics[width=5in,height=7in]{proj16.jpg}
+\caption{First Kannada letter card (a) with the stage strip and the side panel}
+\end{figure}
+
+\par On the Tulu track (Figure 6.4) the letter is drawn in the Tulu-Tigalari script, with the corresponding Kannada letter beneath it, because the recogniser and the word cards use the Kannada script.
+
+\begin{figure}[htp]
+\centering
+\includegraphics[width=5in,height=7in]{proj17.jpeg}
+\caption{Tulu letter card: the vowel ai in the Tulu-Tigalari script, with the Kannada letter beneath it}
+\end{figure}
+
+
+
+\newpage
+\textbf{Method:}
+For each of the 404 concepts, the exact prompt played by the
+\textit{Listen} button was synthesised using Google Text-to-Speech
+with its Kannada voice. Each letter was spoken twice, as displayed
+on the lesson card. Every audio clip was passed through the deployed
+pipeline, consisting of the capture gate, the Kannada Whisper model,
+and the scorer. All experiments were conducted on the development
+laptop described in Table~3.1, using the CPU alone.
+
+Two types of trials were formed from the transcripts:
+
+\begin{itemize}
+    \item \textbf{Positive trials:}
+    Each clip was scored against its own concept to measure the
+    True-Accept Rate (TAR), which is the proportion of correct items
+    that are accepted. The five aspirated letters that the system
+    does not score were excluded once from each track, leaving
+    394 positive trials (238 Kannada and 156 Tulu).
+
+    \item \textbf{Impostor trials:}
+    Each transcript was scored against every other concept in the
+    same track to measure the False-Accept Rate (FAR), which is the
+    proportion of incorrect items that would be accepted. This
+    produced 82,556 impostor trials (57,596 Kannada and 24,960 Tulu).
+\end{itemize}
+
+Each trial was evaluated in two ways: using the raw similarity
+defined in Equation~(5.1) against the pass threshold alone, and
+using the final application decision. The latter also applies the
+rival check and the silence-filler rule exactly as implemented
+in the application.
+
+The reference audio consists of clean, synthesised speech generated
+using the same model that a child is expected to imitate. It helps
+determine whether each item can be recognised in principle and is
+used to set the threshold. However, it represents an optimistic
+substitute for children's voices and may not reflect the variations
+present in real child speech.
+
+\begin{itemize}
+\item\textbf{Capture gate:}
+None of the 404 reference clips was rejected by the capture gate.
+The average gate processing time was 191~ms, with a maximum of
+384~ms.
+\end{itemize}
+
+\begin{figure}[htp]
+\centering
+\includegraphics[width=7in,height=3in]{proj28.jpg}
+\caption{
+The graph shows the true acceptance and false acceptance rates at different pass marks.}
+\end{figure} 
+
+\begin{itemize}
+\item\noindent\textbf{Choice of the Pass Mark.}
+Figure~6.5 and Table~6.1 show the True-Accept Rate (TAR) and
+False-Accept Rate (FAR) of the raw similarity as the pass mark
+$\tau$ varies. The Area Under the ROC Curve (AUC) is 0.987.
+
+Youden's index, defined as $J = \mathrm{TAR} - \mathrm{FAR}$,
+is highest at $\tau = 0.55$ ($J = 0.932$). However, the FAR at
+this threshold is 3.52\%. At the deployed threshold of
+$\tau = 0.65$, $J = 0.927$, which is within 0.005 of the maximum,
+while the FAR decreases to 1.98\%.
+
+Increasing the threshold to $\tau = 0.70$ would reduce the FAR
+further, to 0.68\%, but would also reject approximately four
+percentage points more correct answers. For beginners, marking
+a correct answer as incorrect is considered the more harmful
+error. Therefore, a pass mark of $\tau = 0.65$ was selected
+to maintain a balance between accepting correct answers and
+rejecting incorrect ones.
+\end{itemize}
+\begin{table}[htbp]
+    \centering
+    \caption{Threshold Sweep of the Raw Similarity}
+    \label{tab:threshold_sweep}
+    \renewcommand{\arraystretch}{1.2}
+    \setlength{\tabcolsep}{8pt}
+    \begin{tabular}{|c|c|c|c|c|c|}
+        \hline
+        $\tau$ & TAR (\%) & FAR (\%) & $J$ &
+        $\tau$ & TAR (\%) \\ 
+        \hline
+        0.40 & 98.48 & 18.98 & 0.795 & 0.70 & 90.86 \\
+        \hline
+        0.45 & 97.72 & 10.08 & 0.876 & 0.75 & 89.09 \\
+        \hline
+        0.50 & 97.72 & 8.40 & 0.893 & 0.80 & 82.74 \\
+        \hline
+        0.55 & 96.70 & 3.52 & 0.932 & 0.85 & 77.16 \\
+        \hline
+        0.60 & 95.18 & 2.60 & 0.926 & 0.90 & 71.07 \\
+        \hline
+        0.65 & 94.67 & 1.98 & 0.927 & 0.95 & 66.75 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+
+\begin{itemize}
+\item\noindent\textbf{Overall Accuracy:}
+Table~6.2 presents the True-Accept Rate (TAR) and
+False-Accept Rate (FAR) at $\tau = 0.65$. The rival check,
+together with the silence-filler rule, reduces the FAR by
+more than fivefold, from 1.98\% to 0.37\%, at the cost of
+3.6 percentage points in TAR. On the Kannada track, 97.06\%
+of the items are accepted from their reference audio. On the
+Tulu track, which is recognised using a Kannada model, the
+acceptance rate is 82.05\%.
+\end{itemize}
+\begin{table}[htbp]
+    \centering
+    \caption{True and False Acceptance Rates}
+    \label{tab:tar_far_065}
+    \renewcommand{\arraystretch}{1.2}
+    \setlength{\tabcolsep}{6pt}
+
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|c|c|c|c|c|}
+        \hline
+        Track & Positive Trials & Impostor Trials &
+        Raw Similarity (TAR / FAR \%) &
+        Shipped Decision (TAR / FAR \%) \\
+        \hline
+        Kannada & 238 & 57,596 & 98.74 / 1.77 & 97.06 / 0.25 \\
+        \hline
+        Tulu & 156 & 24,960 & 88.46 / 2.44 & 82.05 / 0.65 \\
+        \hline
+        Both & 394 & 82,556 & 94.67 / 1.98 & 91.07 / 0.37 \\
+        \hline
+    \end{tabular}%
+    }
+\end{table}
+
+\begin{itemize}
+\item\noindent\textbf{Where False Accepts Come From:}
+Table~6.3 divides the impostor trials according to the type
+of concept pair. Different words are rarely confused, whereas
+letters are confused with other letters and numbers with
+other numbers approximately twelve times as often under raw
+similarity.
+
+Letters are difficult to distinguish because the scorer
+removes diacritics after romanisation. Consequently, vowel-length
+pairs ($a/\bar{a}$, $i/\bar{i}$, $e/\bar{e}$, $o/\bar{o}$),
+retroflex pairs ($\d{t}a/ta$, $\d{d}a/da$, $\d{n}a/na$,
+$\d{l}a/la$), and the three sibilants ($\acute{s}a$,
+$\d{s}a$, $sa$) can reduce to the same string.
+
+A tie with a rival is deliberately not counted against the
+child. Therefore, these pairs remain the main source of
+false accepts in the shipped decision. Numbers sharing the
+same tens word differ in only a few characters. For these
+pairs, the rival check is effective, reducing FAR from
+11.10\% to 0.47\%.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{False-Accept Rate by Kind of Impostor Pair}
+\label{tab:impostor_far}
+\normalsize
+\begin{tabular}{|l|r|r|r|}
+\hline
+\textbf{Impostor Pair} & \textbf{Trials} & \textbf{Raw FAR (\%)} & \textbf{Shipped FAR (\%)} \\ \hline
+Letter/letter & 3,520 & 11.48 & 0.47 \\ \hline
+Number/number & 4,900 & 11.10 & 0.47 \\ \hline
+All other pairs & 74,136 & 1.90 & 0.29 \\ \hline
+\end{tabular}
+\end{table}
+
+
+\begin{itemize}
+\item\noindent\textbf{Recognisability by Stage:}
+Table~6.4 shows the number of concepts accepted from their
+own reference audio at each stage using the shipped decision.
+All Kannada numbers, phrases, and sentences are accepted,
+and only seven Kannada items in total are not accepted.
+
+The weakest part of the system is Tulu number recognition:
+only 30 of the 50 numbers are accepted. Tulu numbers above
+twenty are compounds, such as \textit{irvatt rad. d.}
+(twenty-two) and \textit{muppatt m\={u}ji} (thirty-three).
+A Kannada recogniser has not been trained on these Tulu
+forms and tends to transcribe them as familiar Kannada
+words, such as \textit{iruva} or \textit{m\={u}ru}.
+\end{itemize}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Concepts Accepted from Their Reference Audio, by Stage (Shipped Decision)}
+    \label{tab:concepts_accepted_stage}
+    \renewcommand{\arraystretch}{1.2}
+    \setlength{\tabcolsep}{6pt}
+
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|l|c|c|c|c|}
+        \hline
+        Stage & Kannada Accepted & Kannada Mean Score &
+        Tulu Accepted & Tulu Mean Score \\
+        \hline
+        Letters (scored only) & 38/40 & 0.92 & 38/40 & 0.89 \\
+        \hline
+        Words & 99/104 & 0.94 & 55/60 & 0.75 \\
+        \hline
+        Numbers & 50/50 & 0.99 & 30/50 & 0.84 \\
+        \hline
+        Phrases & 14/14 & 0.98 & 5/6 & 0.92 \\
+        \hline
+        Sentences & 30/30 & 0.99 & 5/6 & 0.92 \\
+        \hline
+        Total & 231/238 & -- & 128/156 & -- \\
+        \hline
+    \end{tabular}%
+    }
+\end{table}
+
+
+\section{Testing}
+
+\par Testing is the process of checking a system with selected inputs to verify whether it works according to its requirements and to identify possible faults.
+ Each test includes an input or situation, the expected behaviour, and the actual result. A test passes when the expected and actual results match. The usefulness of testing depends on the situations covered by the test cases. Therefore, the test cases for this project focus on areas where errors or unfair results are more likely to occur, such as capture gate boundaries, similar-sounding words, look-alike items, repeated failures, and unauthorised access to the teacher dashboard. The tests are written in Python and organised into eight test suites that can be executed together using a single command. Two additional, slower tests evaluate synthesised reference audio using the speech recognition model, with the second test simulating microphone conditions. These tests are run separately using the full-testing option whenever the curriculum or scoring logic is modified.
+                 
+\section {Types of Software Testing}
+\begin{itemize}
+   \item \textbf{Black-box Testing:} Black-box testing checks whether the 
+    system works according to the given requirements without looking at its 
+    internal code. The application is tested using the Streamlit testing 
+    framework by performing user actions such as clicking buttons, entering 
+    details in forms and checking the displayed results. The results are 
+    compared with the functional requirements given in Chapter 3.
+
+\item \textbf{White-box Testing:} White-box testing focuses on the internal 
+    code to check different conditions, branches and boundary values. The 
+    scorer and capture-gate modules are tested using inputs that fall just 
+    below and above the defined limits. The outcome-policy tests check all 
+    possible decision cases, including correct answers, retry, soft miss 
+    and wrong answers.
+\end{itemize}
+
+
+\section{Testing Methodology}
+	The different types of testing are as follows:
+
+\subsection{Unit Testing}
+
+Each module was tested separately to check whether it worked correctly. The scorer was checked using correct words, nearly matching words, unrelated words, different scripts, empty inputs and similar-looking word pairs in the curriculum. The capture gate was tested using different audio conditions, including normal audio, silent audio, very short or long clips, unreadable audio data, low-volume speech in a quiet environment and speech affected by background noise. The account module was tested for secure password storage, username and password rules, teacher PIN verification and login lockout. The Tulu-Tigalari converter was checked for each conversion rule, while the dataset validator was used to verify every row in the vocabulary file before the application started.
+
+\subsection{Integration Testing}
+
+Integration testing was carried out to check whether different modules work properly together. The curriculum graph was tested using the actual vocabulary file to guide a learner through the complete learning process. The tests checked whether the concepts appeared in the correct order, starting with vowels, followed by all 45 letters before introducing words. Words were arranged in alphabetical order based on their starting letters, with 21 letter groups for Kannada and 16 for Tulu, followed by numbers in counting order.
+
+The tests also checked whether a learner who repeatedly gives wrong answers could move to the next stage without any concepts being marked as learned. They also ensured that progress in one language track did not affect the other. Finally, the scorer and curriculum graph were tested together to confirm that every card in both language tracks correctly accepts its own written form, even when similar-looking alternatives are present.
+
+
+\subsection{System Testing}
+
+System testing was performed on the complete application to check whether all features worked correctly. The boot test checked the application from the landing page to learner registration, track selection and the display of the first letter card with its Listen button and microphone recorder. It also checked the transition to the word-learning stage, the display of the letter-wise arrangement and ensured that no emojis appeared in the interface. The access test verified that teachers and learners could access only their own accounts and information, ensuring proper access control and privacy. Finally, the complete speech pipeline was tested using the evaluation described in Section 6.1.3, where the reference audio of every concept was passed through the capture gate, recogniser and scorer.
+\subsection{Field Testing}
+
+Field testing places the system in its real surroundings. The tutor has not yet been tested with children in a classroom, so its behaviour on children's voices, on classroom noise and on the microphones of school devices is not yet known. This is the most important test still to be done, and Chapter 7 describes how it is planned.
+
+\subsection{Acceptance Testing}
+
+Acceptance testing checks the system against the criteria agreed before it was built. The project team checked each functional requirement of Chapter 3 against the running application and the automated tests. All requirements are implemented. Acceptance by the intended users, teachers and children, has not yet taken place and will follow the field study.
+
+
+ \section{Testing Criteria}
+ 
+The tables below present selected test cases from the automated testing suites, demonstrating the different functionalities and conditions tested in the project. Each test case represents an actual validation performed by the test code to ensure the system works correctly. All the listed test cases were successfully executed and passed in the final testing run, confirming the reliability and correctness of the implemented system. These results indicate that the system performed as expected under various test conditions without encountering any errors. The successful execution of all test cases also confirms that the major components function properly and meet the expected project requirements.
+
+\newpage
+\subsection{Testing for Access and Class Separation}
+
+\begin{table}[htbp]
+\centering
+\caption{Testing Criteria for Access and Class Separation}
+\label{tab:access_separation}
+\renewcommand{\arraystretch}{1.2}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|c|p{3cm}|p{4cm}|p{5cm}|c|}
+\hline
+No. & Input & Test Description & Expected Output & Result \\
+\hline
+1 & A learner session &
+A learner never sees teacher controls &
+Flashcard shown; no teacher control anywhere &
+Pass \\
+\hline
+2 & Role set to ``teacher'' inside a learner's session &
+The role is read from the database, not the session &
+Dashboard does not open; learner stays on the flashcard &
+Pass \\
+\hline
+3 & A learner signs in at the teacher door, or a teacher at the learner door &
+Each door admits only its own role &
+Refused; a teacher is not downgraded to a learner &
+Pass \\
+\hline
+4 & A child enters a teacher's class code &
+The child joins that class &
+Child appears on that teacher's class list and is not shown any other code &
+Pass \\
+\hline
+5 & Two teachers, each with a child &
+A teacher sees only their own class &
+Neither teacher sees the other's child or class code &
+Pass \\
+\hline
+6 & Six wrong passwords, then the correct one &
+Repeated guessing is locked out &
+Locked for 60 s, even for the correct password; works again after the lockout &
+Pass \\
+\hline
+7 & Repeated wrong teacher PINs &
+PIN guessing is throttled &
+Locked out; no dashboard reached while guessing &
+Pass \\
+\hline
+\end{tabular}%
+}
+\end{table}
+\par The results confirm that role-based access, class separation, and class code validation work correctly. All seven test cases passed, including teacher PIN lockout and protection of class-specific information. The system ensures that only authorised teachers can access teacher-specific functionalities and manage their assigned classes. Learners are restricted from accessing teacher controls and other administrative features. Class codes are validated before granting access to the corresponding class. The temporary lockout mechanism also helps prevent repeated unauthorised PIN attempts. Overall, the results demonstrate that the application maintains proper access control and protects learner and class-related information.
+\newpage
+\subsection{Testing for a Valid Recording}
+
+\begin{table}[htbp]
+\centering
+\caption{Testing Criteria for a Valid Recording}
+\label{tab:valid_recording}
+\renewcommand{\arraystretch}{1.2}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|c|p{3cm}|p{4cm}|p{5cm}|c|}
+\hline
+No. & Input & Test Description & Expected Output & Result \\
+\hline
+1 & A 0.1 s clip &
+A recording must last at least 0.35 s &
+Rejected as too short; free retry &
+Pass \\
+\hline
+2 & A 20 s clip &
+A recording must last at most 15 s &
+Rejected as too long; free retry &
+Pass \\
+\hline
+3 & A silent clip (muted microphone) &
+A recording must contain a voice &
+Rejected as too quiet; free retry &
+Pass \\
+\hline
+4 & Undecodable bytes &
+A broken recording must not crash the app &
+Rejected as unreadable; free retry &
+Pass \\
+\hline
+5 & A normal 1.0 s clip &
+A good recording is scored &
+Accepted for scoring &
+Pass \\
+\hline
+6 & A faint voice in a quiet room (peak 0.00998, SNR 76.1) &
+A soft voice must not be rejected &
+Accepted, normalised to a peak of 0.95 and trimmed to 1.20 s of a 3.1 s recording &
+Pass \\
+\hline
+7 & A voice drowned by room noise (SNR 1.4) &
+Noise must not be scored as speech &
+Rejected as too quiet; free retry &
+Pass \\
+\hline
+\end{tabular}%
+}
+\end{table}
+\par The recording validation tests confirm that the system handles different audio conditions correctly. Recordings that are too short, too long, silent, unreadable, or excessively noisy are rejected with an option to retry. Valid and faint recordings are accepted and processed appropriately. The validation process helps prevent poor-quality audio from affecting speech recognition and scoring accuracy. It also ensures that learners receive another opportunity to record their responses without being incorrectly penalised. All seven test cases passed, demonstrating that the system validates audio input before scoring and supports reliable learner interaction.
+\newpage
+\subsection{Other Test Cases}
+
+\begin{table}[htbp]
+\centering
+\caption{Other Test Cases}
+\label{tab:other_tests}
+\renewcommand{\arraystretch}{1.2}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|c|p{3cm}|p{4cm}|p{5cm}|c|}
+\hline
+No. & Input & Test Description & Expected Output & Result \\
+\hline
+1 & Open the application &
+The landing page loads &
+Page renders with Start learning and Teacher sign in &
+Pass \\
+\hline
+2 & Click Start learning &
+The learner door leads to a learner form &
+Account form with no teacher PIN field &
+Pass \\
+\hline
+3 & Create a learner account &
+The learner chooses a track &
+``What would you like to learn?'' with Kannada and Tulu &
+Pass \\
+\hline
+4 & Choose Kannada &
+Lessons start at the first letter &
+Card for \texttt{a} asking for the bare letter, with Listen and a microphone recorder &
+Pass \\
+\hline
+5 & Finish the letter stage &
+Words come with their letter family &
+Word card with the panel of words from the same letter &
+Pass \\
+\hline
+6 & A Tulu learner practises &
+The tracks are separate &
+Only Tulu concepts served; Kannada progress unchanged &
+Pass \\
+\hline
+7 & Load every card photograph &
+Every photograph loads and is credited &
+All 104 photographs load; each CC BY photograph carries its credit &
+Pass \\
+\hline
+\end{tabular}%
+}
+\end{table}
+\par The results confirm that application navigation, learner registration, and language selection work correctly. Kannada and Tulu learning tracks maintain separate concepts and progress. Lesson progression and word cards display the expected learning content. All 104 photographs loaded correctly, with appropriate credits for CC BY images. The learner interface provides the expected Listen and microphone recording options. The application also ensures that learners cannot access teacher-only controls, maintaining the separation between learner and teacher functionalities. Teacher access and assigned class visibility were verified successfully during testing. Overall, all seven test cases passed, confirming that the application functions as intended and provides a consistent learning experience.
+
+
+
+\section{Comparative Analysis}
+
+The reviewed systems of Chapter 2 address different tasks on different data, so their reported figures (BLEU, F1, word error rate, factual accuracy) cannot be compared numerically with the accept rates measured here. Table~\ref{tab:capability_comparison} therefore compares the capabilities that matter for early vernacular literacy.
+
+\begin{table}[htbp]
+\centering
+\caption{Capabilities of the Proposed System Compared with the Reviewed Work}
+\label{tab:capability_comparison}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|p{5cm}|c|c|c|c|c|}
+\hline
+Work & Tulu Speech Input & Adaptive Sequencing & Early Literacy & Runs Offline \\
+\hline
+Anusha et al. (offensive language, Tulu) & Yes & No & No & -- \\
+\hline
+Narayanan and Aepli (Tulu translation) & Yes & No & No & -- \\
+\hline
+Hande et al. (KanHope) & No & No & No & -- \\
+\hline
+Jakhar et al. (multilingual ASR) & No & Yes & No & -- \\
+\hline
+Rohith et al. (Kannada retrieval) & No & No & No & -- \\
+\hline
+Liu et al. (LPITutor) & No & No & Yes & No \\
+\hline
+Villegas-Ch et al. (adaptive STEM ITS) & No & No & Yes & -- \\
+\hline
+Tripathi et al. (Whisper prompt-tuning) & No & Yes & No & -- \\
+\hline
+Proposed system & Yes & Yes & Yes & Yes \\
+\hline
+\end{tabular}%
+}
+\end{table}
+
+
+\section{Summary}
+\par 
+
+The tutor works end to end, teaching concepts in the correct sequence and evaluating speech with clear feedback. It achieves 97.1\% Kannada and 82.1\% Tulu recognition accuracy, with very few false acceptances. The sequencer passed all 34 simulations, and all eight test suites passed. However, Tulu numbers above twenty remain a weakness, while recognition time and classroom performance are yet to be evaluated.
+
+%%%%%%%%%%%%%%%%%%%%% Chapter 7: Conclusions and Future Work %%%%%%%%%%%%%
+\chapter{Conclusions and Future Work}
+
+This chapter assesses how far the project met its objectives, explains
+where the expected results were not obtained, and sets out the work
+that would carry the tutor from a tested prototype to a tool used in
+classrooms.
+
+\section{Assessment of the Work}
+
+\par Tables 7.1 and 7.2 present the objectives, outcomes, and performance evaluation of the Kannada and Tulu language-learning system. The system includes a knowledge graph, a speech-based tutor, and image-based learning to support interactive language learning. The knowledge graph ensures that learning activities follow a structured sequence based on prerequisite concepts. The speech-based component provides learners with audio-based practice and feedback, while image-based activities help improve concept understanding. Separate Kannada and Tulu learning tracks support language-specific learning activities. It achieved high recognition accuracy, with a low false-accept rate of 0.37\% and an ROC-AUC score of 0.987. No prerequisite violations occurred during 34 simulated learner runs, and all eight automated test suites passed. These results indicate that the system successfully maintains the intended learning sequence and provides reliable learning interactions. Overall, the results demonstrate the system's effectiveness and reliability, although testing with children's voices remains to be completed.
+\begin{table}[htbp]
+    \centering
+    \caption{Objectives and Their Outcome}
+    \label{tab:objectives_outcome}
+    \renewcommand{\arraystretch}{1.35}
+    \setlength{\tabcolsep}{5pt}
+    \small
+    \begin{tabularx}{\textwidth}{
+        |>{\raggedright\arraybackslash}p{0.24\textwidth}
+        |>{\raggedright\arraybackslash}X
+        |>{\centering\arraybackslash}p{0.11\textwidth}|
+    }
+        \hline
+        \textbf{Objective} &
+        \textbf{What Was Achieved} &
+        \textbf{Status} \\
+        \hline
+
+        1. A knowledge graph of Kannada and Tulu concepts that maps
+        what a child knows and needs to learn next
+        &
+        A prerequisite graph of 404 concepts in two independent tracks
+        (243 Kannada and 161 Tulu), from the alphabet through words,
+        numbers one to fifty, phrases and, for Kannada, sentences.
+        Each learner's mastery of every concept is stored on the graph
+        and shown to the teacher as an alphabet chart and as the graph
+        itself.
+        &
+        Met \\
+        \hline
+
+        2. A speech-based tutor that listens to the child and selects
+        the next lesson from their progress
+        &
+        An offline pipeline consisting of a capture gate, Kannada
+        Whisper recogniser, romanised scoring, rival check and
+        abstention policy, together with a stage-gated frontier search
+        that selects the next concept. In 34 simulated runs, no
+        prerequisite was skipped and no learner was trapped.
+        &
+        Met \\
+        \hline
+
+        3. Image-based learning with relevant pictures beside each word
+        &
+        A total of 104 hand-picked, openly licensed photographs,
+        credited on the card. Number cards display the Kannada numeral
+        over counting beads, and colour cards show the corresponding
+        colour.
+        &
+        Met \\
+        \hline
+
+        4. Testing of word recognition and lesson adaptation on curated
+        Kannada and Tulu data
+        &
+        Every item of both curricula was evaluated using synthesised
+        reference speech, covering 394 positive and 82,556 impostor
+        trials. The sequencer was evaluated using simulated learners,
+        and all eight automated test suites passed. Recognition has
+        not yet been tested on children's voices.
+        &
+        Partly met \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Summary of the Main Results}
+    \label{tab:main_results}
+    \renewcommand{\arraystretch}{1.35}
+    \setlength{\tabcolsep}{6pt}
+    \small
+    \begin{tabularx}{\textwidth}{
+        |>{\raggedright\arraybackslash}X
+        |>{\raggedright\arraybackslash}p{0.30\textwidth}|
+    }
+        \hline
+        \textbf{Measure} & \textbf{Result} \\
+        \hline
+
+        Scored Kannada items accepted from their reference audio
+        & 231 / 238 (97.06\%) \\
+        \hline
+
+        Scored Tulu items accepted from their reference audio
+        & 128 / 156 (82.05\%) \\
+        \hline
+
+        Wrong items accepted (false-accept rate, both tracks)
+        & 0.37\% \\
+        \hline
+
+        Area under the ROC curve of the raw similarity
+        & 0.987 \\
+        \hline
+
+        Correct items that would be marked wrong on a first attempt
+        & 0 of 394 \\
+        \hline
+
+        Prerequisite or stage violations in simulated learners
+        & 0 in 34 runs \\
+        \hline
+
+        Next-concept selection time (mean / maximum)
+        & 4.5 ms / 436 ms \\
+        \hline
+
+        Recognition time per utterance (median, under partial
+        background load)
+        & 4.96 s \\
+        \hline
+
+        Automated test suites passing
+        & 8 of 8 \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+\newpage
+\section{Where the Expected Results Were Not Obtained}
+
+Although the system achieved most of its objectives, some limitations were observed during evaluation.
+
+\begin{itemize}
+
+    \item \textbf{Tulu numbers:}
+    Only 30 of the 50 Tulu number cards were correctly accepted because the Kannada recogniser cannot reliably recognise Tulu-specific words and compounds. This limitation also affects Tulu words and phrases.
+
+    \item \textbf{Letters that differ only in length or retroflexion:}
+    Removing diacritics during scoring makes it difficult to distinguish sounds such as \textit{a} and \textit{aa}. Consequently, some incorrectly pronounced letters are accepted, meaning the system checks the spoken item rather than pronunciation precision.
+
+    \item \textbf{Five aspirated letters:}
+    The recogniser transcribes five aspirated letters as unrelated words when spoken individually. These letters are excluded from automatic scoring, and after six attempts, the learner proceeds while the teacher evaluates the pronunciation.
+
+    \item \textbf{Recognition time:}
+    The median recognition time was 4.96 seconds, while the mean was 5.10 seconds, slightly exceeding the five-second target. Processing took an average of 4.8 seconds for letters and 5.3 seconds for sentences; further testing on an idle machine is required.
+
+    \item \textbf{Children's speech:}
+    Testing used clear, computer-generated speech rather than children's voices. Since the recogniser may be less accurate with children's speech, actual performance in classroom conditions may differ from the evaluation results.
+\end{itemize}
+
+\section{Conclusion}
+
+This project developed an Interactive AI Tutor for Kannada and Tulu literacy using a cognitive mapping approach with 404 concepts. It provides structured lessons, speech-based evaluation, adaptive learning, and teacher monitoring while processing recordings locally.Testing showed strong Kannada recognition and reasonable Tulu recognition, although further improvements are needed for Tulu speech. The system also maintained prerequisite-based lesson sequencing and allowed learners to retry uncertain recordings.Overall, the project demonstrates the potential of open-source AI tools to support accessible and personalized literacy learning. Further testing with children and improvements to speech recognition are needed before classroom deployment.
+
+\section{Future Work}
+
+The following improvements are proposed to develop the current
+prototype into a more reliable and scalable educational application.
+
+\begin{itemize}
+
+    \item \textbf{Field Study with Children:}
+    Test the tutor in real classrooms to evaluate speech recognition accuracy for children's voices and measure learning outcomes.
+
+    \item \textbf{Tulu Speech and Content Improvement:}
+    Develop a Tulu-specific speech model and validate vocabulary and pronunciation with native speakers to improve recognition accuracy.
+
+    \item \textbf{Deployment and Scalability:}
+    Support the Tulu-Tigalari script, improve recognition speed, and migrate to a hosted database to enable use across multiple schools.
+
+    \item \textbf{Phoneme-Level Scoring:}
+Improve pronunciation evaluation by considering vowel length and retroflexion. A phoneme-based approach can help identify pronunciation errors and support accurate scoring of aspirated letters.
+
+\item \textbf{A Richer Learner Model:}
+Improve learner progress tracking by considering correct answers, mistakes, and forgetting. Regular revision activities can help learners retain previously learned concepts and strengthen their understanding.
+
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%% References %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\pagestyle{plain}
+\renewcommand{\bibname}{References}
+\addcontentsline{toc}{chapter}{References}
+\printbibliography
+
+\begin{thebibliography}{99}
+
+\bibitem{ref1}
+H. P. Rohith, L. Kumar, S. Kavitha, R. B. Karunakara, and K. P. Inchara,
+``Performance analysis of effective retrieval of Kannada translations in
+code-mixed sentences using BERT and MPNet,''
+\textit{Engineering, Technology \& Applied Science Research},
+vol. 15, no. 1, pp. 19109--19114, 2025.
+doi: 10.48084/etasr.9013.
+
+\bibitem{ref2}
+Z. Liu, P. Agrawal, S. Singhal, V. Madaan, M. Kumar, and P. K. Verma,
+``LPITutor: An LLM based personalized intelligent tutoring system using RAG and prompt engineering,''
+\textit{PeerJ Computer Science}, vol. 11, e2991, 2025.
+doi: 10.7717/peerjcs.2991.
+
+\bibitem{ref3}
+W. Villegas-Ch, D. Buenaño-Fernández, A. Maldonado Navarro, and
+A. Mera Navarrete,
+``Adaptive intelligent tutoring systems for STEM education: Analysis of the learning impact and effectiveness of personalized feedback,''
+\textit{Smart Learning Environments}, vol. 12, p. 41, 2025.
+doi: 10.1186/s40561-025-00389-y.
+
+\bibitem{ref4}
+A. Létourneau, M. Deslandes Martineau, P. Charland, J. A. Karran,
+J. Boasen, and P.-M. Léger,
+``A systematic review of AI-driven intelligent tutoring systems (ITS) in K-12 education,''
+\textit{npj Science of Learning}, vol. 10, p. 29, 2025.
+doi: 10.1038/s41539-025-00320-7.
+
+\bibitem{ref5}
+P. Naayini,
+``AI and the future of education: Advancing personalized learning and
+intelligent tutoring systems,''
+\textit{Frontiers in Educational Innovation and Research},
+vol. 1, no. 1, pp. 29--39, 2025.
+doi: 10.62762/FEIR.2025.332098.
+
+\bibitem{paivio1991}
+A. Paivio, ``Dual coding theory: Retrospect and current status,''
+\textit{Canadian Journal of Psychology}, vol. 45, no. 3,
+pp. 255--287, 1991.
+
+\bibitem{narayanan2024}
+M. Narayanan and N. Aepli, ``A Tulu resource for machine
+translation,'' in \textit{Proceedings of the 2024 Joint International
+Conference on Computational Linguistics, Language Resources and
+Evaluation (LREC-COLING 2024)}, Torino, Italy, pp. 1756--1767, 2024.
+[Online]. Available: \url{https://aclanthology.org/2024.lrec-main.155/}.
+
+\bibitem{bhogale2023}
+K. Bhogale, S. Sundaresan, A. Raman, T. Javed, M. M. Khapra,
+and P. Kumar, ``Vistaar: Diverse benchmarks and training sets for
+Indian language ASR,'' in \textit{Proceedings of Interspeech 2023},
+pp. 4384--4388, 2023.
+
+\bibitem{javed2024}
+T. Javed et al., ``IndicVoices: Towards building an inclusive
+multilingual speech dataset for Indian languages,'' in
+\textit{Findings of the Association for Computational Linguistics:
+ACL 2024}, Bangkok, Thailand, pp. 10740--10782, 2024.
+
+\bibitem{shivakumar2020}
+P. G. Shivakumar and P. Georgiou, ``Transfer learning from adult
+to children for speech recognition: Evaluation, analysis and
+recommendations,'' \textit{Computer Speech \& Language},
+vol. 63, p. 101077, 2020.
+
+\bibitem{jain2023}
+R. Jain, A. Barcovschi, M. Yiwere, P. Corcoran, and H. Cucu,
+``Adaptation of Whisper models to child speech recognition,''
+in \textit{Proceedings of Interspeech 2023}, pp. 5242--5246, 2023.
+
+\bibitem{nep2020}
+Ministry of Education, Government of India,
+\textit{National Education Policy 2020}, New Delhi, India, 2020.
+
+\bibitem{anusha2025}
+M. D. Anusha, D. Vikram, B. R. Chakravarthi, and P. R. Hegde,
+\textit{Overcoming low-resource barriers in Tulu: Neural models
+and corpus creation for offensive language identification}, 2025.
+arXiv:2508.11166. [Online]. Available:
+\url{https://arxiv.org/abs/2508.11166}.
+
+\bibitem{hande2021}
+A. Hande, R. Priyadharshini, A. Sampath, K. P. Thamburaj,
+P. Chandran, and B. R. Chakravarthi,
+\textit{Hope speech detection in under-resourced Kannada language},
+2021. arXiv:2108.04616. [Online]. Available:
+\url{https://arxiv.org/abs/2108.04616}.
+
+\bibitem{jakhar2024}
+N. Jakhar, S. Srivastava, and A. Baby, ``A unified approach to
+multilingual automatic speech recognition with improved language
+identification for Indic languages,'' in
+\textit{Proceedings of Interspeech 2024}, pp. 3949--3953, 2024.
+doi: 10.21437/Interspeech.2024-2043.
+
+\end{thebibliography}
+
+%%%%%%%%%%%%%%%%%%%%%%% References %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\appendix
+\chapter{Drill-bit/Turnitin Plagiarism Report}
+\begin{figure}[htp]
+\centering
+\includegraphics[width=5in,height=6in]{DrillImage.jpg}
+\caption{
+Drill Bit Report}
+\end{figure} 
+
+\chapter{Project-Expo Details}
+\begin{figure}[htp]
+\centering
+\includegraphics[width=4in,height=3in]{Proexpo.jpeg}
+\caption{
+Innovation Showcase}
+\end{figure} 
+
+
+\begin{figure}[htp]
+\centering
+\includegraphics[width=4in,height=3in]{04Cert.jpg}
+\caption{
+Project Expo Participation Certificate- Abdul Rehman Sayed}
+\end{figure} 
+
+\begin{figure}[htp]
+\centering
+\includegraphics[width=4in,height=3in]{AnaCert.jpg}
+\caption{
+Project Expo Participation Certificate- Ananya U}
+\end{figure} 
+
+\begin{figure}[htp]
+\centering
+\includegraphics[width=4in,height=3in]{20Cert.jpg}
+\caption{
+Project Expo Participitation Certificate- Akshay Bhat}
+\end{figure} 
+\chapter{SDG Mapping}
+
+\par In this section SDG Mapping details has to be included.
+
+\begin{itemize}
+ \item Project Title : Interactive AI Tutor for Kannada and Tulu Vernacular Literacy: A Cognitive Mapping Approach
+ \item Guide Name : Mr. Ritesh Kumar
+ \item Project team ID:  CEC/AIML/2025-26/P19 
+ \item SDG Mapped: SDG 4 (Quality Education),SDG 10 (Reduced Inequalities)
+\end{itemize}
+\par \textbf{Introduction:} The Sustainable Development Goals (SDGs) are 17 global goals adopted by the United Nations to promote equality, education and sustainable
+developme
+\par \textbf{Relevance:} The Kannada & Tulu Literacy Tutor addresses the lack of digital learning resources for regional language speakers by providing accessible language
+education.
+
+\textbf{Contribution to SDG:} 
+\begin{itemize}
+    \item \textbf{SDG 4 (Quality Education):}
+    Provides interactive literacy lessons and pronunciation practice to improve children's reading skills.
+
+     \item \textbf{SDG 10 (Reduced Inequalities):} Reduces language-based educational barriers by supporting Kannada and Tulu, including Tulu's native script.
+
+
+\end{itemize}
+\par \textbf{Conclusion:}
+    The Kannada \& Tulu Literacy Tutor contributes to SDGs 4 and 10 by promoting Quality Education and Reduced Inequalities.
+\end{document}
